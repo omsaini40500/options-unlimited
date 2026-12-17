@@ -565,6 +565,11 @@ function ContactContent() {
 
   return (
     <section className="section inner-contact">
+      <div className="inner-contact-mobile-copy">
+        <div className="eyebrow"><span /> We’d love to hear from you</div>
+        <h2>Tell us about <em>your project.</em></h2>
+        <p>Share a few details and our team will be in touch to help you explore the possibilities.</p>
+      </div>
       <form className="inner-contact-form" onSubmit={submitEnquiry}>
         <label>Your name<input name="name" autoComplete="name" required /></label>
         <label>Email address<input name="email" type="email" autoComplete="email" required /></label>

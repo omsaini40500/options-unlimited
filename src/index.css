@@ -2925,6 +2925,9 @@ h2 em {
 .inner-contact-copy {
   grid-column: 2;
 }
+.inner-contact-mobile-copy {
+  display: none;
+}
 .inner-contact-copy h2 {
   margin: 20px 0;
   font: 500 clamp(40px, 4.3vw, 58px)/1.1 "Playfair Display";
@@ -3093,15 +3096,40 @@ h2 em {
     grid-template-columns: 1fr;
     gap: 55px;
   }
+  .inner-contact-mobile-copy,
   .inner-contact-form,
   .inner-contact-copy {
     grid-column: 1;
   }
-  .inner-contact-form {
+  .inner-contact-mobile-copy {
+    display: block;
     grid-row: 1;
   }
-  .inner-contact-copy {
+  .inner-contact-mobile-copy h2 {
+    margin: 20px 0;
+    font: 500 clamp(38px, 10vw, 48px)/1.08 "Playfair Display";
+  }
+  .inner-contact-mobile-copy h2 em {
+    color: var(--bronze);
+  }
+  .inner-contact-mobile-copy p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .inner-contact-form {
     grid-row: 2;
+  }
+  .inner-contact-copy {
+    grid-row: 3;
+  }
+  .inner-contact-copy > .eyebrow,
+  .inner-contact-copy > h2,
+  .inner-contact-copy > p {
+    display: none;
+  }
+  .inner-contact-details {
+    margin-top: 0;
   }
   .inner-story .about-image {
     height: 540px;
