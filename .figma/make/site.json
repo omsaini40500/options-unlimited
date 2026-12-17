@@ -1,0 +1,11 @@
+{
+  "title": "Options Unlimited",
+  "description": "Explore premium wooden flooring and exterior cladding for homes and businesses, browse products and prices, and connect with Options Unlimited for expert advice.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

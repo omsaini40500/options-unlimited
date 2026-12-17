@@ -1,0 +1,13 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Vite website",
+			"type": "shell",
+			"command": "pnpm dev -- --host 0.0.0.0",
+			"args": [],
+			"isBackground": true,
+			"group": "build"
+		}
+	]
+}
