@@ -2915,9 +2915,15 @@ h2 em {
 }
 .inner-contact {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 9vw;
   align-items: start;
+}
+.inner-contact-form {
+  grid-column: 1;
+}
+.inner-contact-copy {
+  grid-column: 2;
 }
 .inner-contact-copy h2 {
   margin: 20px 0;
@@ -3086,6 +3092,16 @@ h2 em {
   .inner-contact {
     grid-template-columns: 1fr;
     gap: 55px;
+  }
+  .inner-contact-form,
+  .inner-contact-copy {
+    grid-column: 1;
+  }
+  .inner-contact-form {
+    grid-row: 1;
+  }
+  .inner-contact-copy {
+    grid-row: 2;
   }
   .inner-story .about-image {
     height: 540px;

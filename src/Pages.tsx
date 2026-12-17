@@ -565,6 +565,14 @@ function ContactContent() {
 
   return (
     <section className="section inner-contact">
+      <form className="inner-contact-form" onSubmit={submitEnquiry}>
+        <label>Your name<input name="name" autoComplete="name" required /></label>
+        <label>Email address<input name="email" type="email" autoComplete="email" required /></label>
+        <label>Phone number <span>(optional)</span><input name="phone" type="tel" autoComplete="tel" /></label>
+        <label>Tell us about your project<textarea name="project" rows={4} required /></label>
+        <button className="button dark-button" type="submit">Send an enquiry <Arrow /></button>
+        <small>Submitting opens your email app with your enquiry ready to send.</small>
+      </form>
       <div className="inner-contact-copy">
         <div className="eyebrow"><span /> We’d love to hear from you</div>
         <h2>Tell us about <em>your project.</em></h2>
@@ -577,14 +585,6 @@ function ContactContent() {
           <div><span>Opening hours</span>Monday – Saturday<br />10:30 AM – 6:30 PM</div>
         </div>
       </div>
-      <form className="inner-contact-form" onSubmit={submitEnquiry}>
-        <label>Your name<input name="name" autoComplete="name" required /></label>
-        <label>Email address<input name="email" type="email" autoComplete="email" required /></label>
-        <label>Phone number <span>(optional)</span><input name="phone" type="tel" autoComplete="tel" /></label>
-        <label>Tell us about your project<textarea name="project" rows={4} required /></label>
-        <button className="button dark-button" type="submit">Send an enquiry <Arrow /></button>
-        <small>Submitting opens your email app with your enquiry ready to send.</small>
-      </form>
     </section>
   );
 }
