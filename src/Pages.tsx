@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 
-export type PageKey = "about-us" | "products" | "services" | "blog" | "contact-us";
+export type PageKey = "about-us" | "collections" | "products" | "services" | "blog" | "contact-us";
 
 const pageContent: Record<
   PageKey,
@@ -13,6 +13,14 @@ const pageContent: Record<
       "Established in 2000, Options Unlimited is an Indian flooring importer and distributor offering carefully selected interior and exterior wood solutions.",
     image: "/assets/interior-light.jpg",
     eyebrow: "About us",
+  },
+  collections: {
+    title: "Curated surfaces",
+    accent: "for every space.",
+    intro:
+      "Explore our flooring and exterior collections, with each range selected for quality, character and architectural performance.",
+    image: "/assets/interior-light.jpg",
+    eyebrow: "Collections",
   },
   products: {
     title: "Explore flooring",
@@ -51,6 +59,7 @@ const pageContent: Record<
 const navigation = [
   ["Home", "/"],
   ["About Us", "/about-us"],
+  ["Collections", "/collections"],
   ["Products", "/products"],
   ["Services", "/services"],
   ["Blog", "/blog"],
@@ -402,87 +411,34 @@ export const products = [
 ];
 
 function ProductsContent() {
-  const collectionParam = new URLSearchParams(window.location.search).get("collection")?.toLowerCase() || "all";
-  const collectionLabels: Record<string, string> = {
-    "all": "All products",
-    "engineered-floors": "Engineered Floors",
-    "hardwood-floors": "Hardwood Floors",
-    "laminate-floors": "Laminate Floors",
-    "exterior-wpc": "Exterior / WPC",
-  };
-  const initialCategory = collectionLabels[collectionParam] || "All products";
-  const [activeCategory, setActiveCategory] = useState(initialCategory);
-  const categories = ["All products", ...Array.from(new Set(products.map((item) => item.category))), "Hardwood Floors", "Laminate Floors"];
-  const visibleProducts = activeCategory === "All products"
-    ? products
-    : products.filter((item) => item.category === activeCategory);
-
-  const selectCategory = (category: string) => {
-    setActiveCategory(category);
-    const collection = category === "All products"
-      ? "all"
-      : Object.entries(collectionLabels).find(([, label]) => label === category)?.[0] || "all";
-    window.history.pushState({}, "", collection === "all" ? "/products" : `/products?collection=${collection}`);
-  };
-
-  useEffect(() => {
-    const syncFromUrl = () => {
-      const collection = new URLSearchParams(window.location.search).get("collection")?.toLowerCase() || "all";
-      setActiveCategory(collectionLabels[collection] || "All products");
-    };
-    window.addEventListener("popstate", syncFromUrl);
-    return () => window.removeEventListener("popstate", syncFromUrl);
-  }, []);
-
   return (
     <>
       <section className="section inner-products">
         <div className="section-intro">
-          <div><div className="eyebrow"><span /> Shop our range</div><h2>Our <em>products</em></h2></div>
-          <p>Browse individual flooring and exterior products available from Options Unlimited. Choose a finish and send an enquiry for availability and specifications.</p>
+          <div><div className="eyebrow"><span /> Complete catalogue</div><h2>All <em>products</em></h2></div>
+          <p>Browse the complete range of flooring and exterior products available from Options Unlimited.</p>
         </div>
         <div className="product-toolbar">
-          <div className="product-filters" aria-label="Filter products">
-            {categories.map((category) => (
-              <button
-                key={category}
-                className={activeCategory === category ? "active" : ""}
-                onClick={() => selectCategory(category)}
-                type="button"
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-          <span>{visibleProducts.length} products</span>
+          <span>{products.length} products</span>
         </div>
-        {visibleProducts.length > 0 ? (
-          <div className="inner-product-grid">
-            {visibleProducts.map((item) => (
-              <a className="inner-product" href={`/products/${item.slug}`} key={item.name} aria-label={`View ${item.name}`}>
-                <div className="inner-product-image">
-                  <img src={item.image} alt={item.name} />
-                  <span>View product <Arrow size={16} /></span>
+        <div className="inner-product-grid">
+          {products.map((item) => (
+            <a className="inner-product" href={`/products/${item.slug}`} key={item.name} aria-label={`View ${item.name}`}>
+              <div className="inner-product-image">
+                <img src={item.image} alt={item.name} />
+                <span>View product <Arrow size={16} /></span>
+              </div>
+              <div className="inner-product-meta">
+                <div className="eyebrow"><span /> {item.category}</div>
+                <h3>{item.name}</h3>
+                <div className="inner-product-bottom">
+                  <span>Available on enquiry</span>
+                  <span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span>
                 </div>
-                <div className="inner-product-meta">
-                  <div className="eyebrow"><span /> {item.category}</div>
-                  <h3>{item.name}</h3>
-                  <div className="inner-product-bottom">
-                    <span>Available on enquiry</span>
-                    <span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div className="product-empty">
-            <span>Collection update</span>
-            <h3>No products are currently listed in this collection.</h3>
-            <p>View the complete catalogue or contact our team for current availability.</p>
-            <button className="button dark-button" type="button" onClick={() => selectCategory("All products")}>View All Products <Arrow /></button>
-          </div>
-        )}
+              </div>
+            </a>
+          ))}
+        </div>
       </section>
       <section className="inner-cta">
         <div className="eyebrow light"><span /> Need a little direction?</div>
@@ -710,6 +666,97 @@ export function ProductDetailPage({ slug }: { slug: string }) {
   );
 }
 
+const collections = [
+  { slug: "engineered-floors", name: "Engineered Floors", detail: "Natural wood character in carefully constructed engineered formats.", image: "/assets/interior-light.jpg", category: "Engineered Floors" },
+  { slug: "hardwood-floors", name: "Hardwood Floors", detail: "Classic hardwood selections for warm, distinctive interiors.", image: "/assets/interior-dark.jpg", category: "Hardwood Floors" },
+  { slug: "laminate-floors", name: "Laminate Floors", detail: "Versatile laminate surfaces for homes and commercial spaces.", image: "/assets/products-grid.png", category: "Laminate Floors" },
+  { slug: "exterior-wpc", name: "Exterior / WPC", detail: "WPC cladding and deck surfaces for modern exterior applications.", image: "/assets/exterior-deck.jpg", category: "Exterior / WPC" },
+];
+
+function CollectionsContent() {
+  return (
+    <section className="section inner-products">
+      <div className="section-intro">
+        <div><div className="eyebrow"><span /> Shop by collection</div><h2>Our <em>collections</em></h2></div>
+        <p>Explore each collection and find the surfaces suited to your interior or exterior project.</p>
+      </div>
+      <div className="inner-collection-grid">
+        {collections.map((item, index) => (
+          <a className="inner-collection" href={`/collections/${item.slug}`} key={item.slug} aria-label={`Explore ${item.name}`}>
+            <div className="inner-collection-image">
+              <img src={item.image} alt={`${item.name} collection`} />
+              <span>0{index + 1} <Arrow size={16} /></span>
+            </div>
+            <div className="eyebrow"><span /> Collection</div>
+            <h3>{item.name}</h3>
+            <p>{item.detail}</p>
+            <span className="text-link">Explore collection <Arrow size={16} /></span>
+          </a>
+        ))}
+      </div>
+      <a className="button dark-button collection-all-button" href="/products">View All Products <Arrow /></a>
+    </section>
+  );
+}
+
+export function CollectionDetailPage({ slug }: { slug: string }) {
+  const collection = collections.find((item) => item.slug === slug);
+  if (!collection) {
+    return (
+      <div className="site interior-site">
+        <PageHeader />
+        <main className="product-detail-not-found">
+          <div className="eyebrow"><span /> Collection not found</div>
+          <h1>This collection is unavailable.</h1>
+          <a className="button dark-button" href="/collections">Back to collections <Arrow /></a>
+        </main>
+        <PageFooter />
+      </div>
+    );
+  }
+
+  const collectionProducts = products.filter((item) => item.category === collection.category);
+  return (
+    <div className="site interior-site">
+      <PageHeader />
+      <main>
+        <section className="inner-hero" style={{ backgroundImage: `url("${collection.image}")` }}>
+          <div className="inner-hero-shade" />
+          <div className="inner-hero-copy">
+            <div className="eyebrow light"><span /> Collection</div>
+            <h1>{collection.name}</h1>
+            <p>{collection.detail}</p>
+          </div>
+        </section>
+        <section className="section inner-products">
+          <div className="section-intro">
+            <div><div className="eyebrow"><span /> In this collection</div><h2>{collection.name}</h2></div>
+            <span>{collectionProducts.length} products</span>
+          </div>
+          {collectionProducts.length > 0 ? (
+            <div className="inner-product-grid">
+              {collectionProducts.map((item) => (
+                <a className="inner-product" href={`/products/${item.slug}`} key={item.slug} aria-label={`View ${item.name}`}>
+                  <div className="inner-product-image"><img src={item.image} alt={item.name} /><span>View product <Arrow size={16} /></span></div>
+                  <div className="inner-product-meta"><div className="eyebrow"><span /> {item.category}</div><h3>{item.name}</h3><div className="inner-product-bottom"><span>Available on enquiry</span><span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span></div></div>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div className="product-empty">
+              <span>Collection update</span>
+              <h3>No products are currently listed in this collection.</h3>
+              <p>View the complete catalogue or contact our team for current availability.</p>
+              <a className="button dark-button" href="/products">View All Products <Arrow /></a>
+            </div>
+          )}
+        </section>
+      </main>
+      <PageFooter />
+    </div>
+  );
+}
+
 export default function InteriorPage({ page }: { page: PageKey }) {
   useEffect(() => {
     document.querySelectorAll<HTMLImageElement>('img[src^="/assets/"]').forEach((image) => {
@@ -723,6 +770,7 @@ export default function InteriorPage({ page }: { page: PageKey }) {
       <main>
         <PageHero page={page} />
         {page === "about-us" && <AboutContent />}
+        {page === "collections" && <CollectionsContent />}
         {page === "products" && <ProductsContent />}
         {page === "services" && <ServicesContent />}
         {page === "blog" && <BlogContent />}

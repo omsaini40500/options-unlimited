@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import InteriorPage, { ProductDetailPage, type PageKey } from "./Pages";
+import InteriorPage, { CollectionDetailPage, ProductDetailPage, type PageKey } from "./Pages";
 
 const iconPaths: Record<string, ReactNode> = {
   search: (
@@ -242,7 +242,7 @@ function HomePage() {
           >
             <Icon name="close" />
           </button>
-          {["Home", "About Us", "Products", "Services", "Blog", "Contact Us"].map((item) => (
+          {["Home", "About Us", "Collections", "Products", "Services", "Blog", "Contact Us"].map((item) => (
             <button
               key={item}
               onClick={() => navigateToPage(item)}
@@ -373,7 +373,7 @@ function HomePage() {
             {categories.map(([name, collection, image], i) => (
               <a
                 className={`category-card category-${i + 1}`}
-                href={`/products?collection=${collection}`}
+                href={`/collections/${collection}`}
                 aria-label={`Explore ${name}`}
                 key={name}
               >
@@ -588,7 +588,7 @@ function HomePage() {
           </div>
           <div className="footer-links">
             <h3>Quick Links</h3>
-            {["Home", "About Us", "Products", "Services", "Blog", "Contact Us"].map((x) => (
+            {["Home", "About Us", "Collections", "Products", "Services", "Blog", "Contact Us"].map((x) => (
               <button
                 key={x}
                 onClick={() => navigateToPage(x)}
@@ -665,6 +665,7 @@ export default function App() {
   const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
   const pageByPath: Record<string, PageKey> = {
     "/about-us": "about-us",
+    "/collections": "collections",
     "/products": "products",
     "/services": "services",
     "/blog": "blog",
@@ -672,8 +673,10 @@ export default function App() {
   };
   const page = pageByPath[pathname];
   const productMatch = pathname.match(/^\/products\/([^/]+)$/);
+  const collectionMatch = pathname.match(/^\/collections\/([^/]+)$/);
 
   if (pathname === "/") return <HomePage />;
+  if (collectionMatch) return <CollectionDetailPage slug={collectionMatch[1]} />;
   if (productMatch) return <ProductDetailPage slug={productMatch[1]} />;
   if (!page) return <HomePage />;
   return <InteriorPage page={page} />;
