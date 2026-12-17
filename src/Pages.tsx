@@ -675,6 +675,12 @@ export function ProductDetailPage({ slug }: { slug: string }) {
 }
 
 export default function InteriorPage({ page }: { page: PageKey }) {
+  useEffect(() => {
+    document.querySelectorAll<HTMLImageElement>('img[src^="/assets/"]').forEach((image) => {
+      if (!image.src.includes('?v=')) image.src = `${image.getAttribute('src')}?v=f3ba7b3`;
+    });
+  }, [page]);
+
   return (
     <div className="site interior-site">
       <PageHeader />

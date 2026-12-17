@@ -154,6 +154,21 @@ function HomePage() {
   const [blogSlide, setBlogSlide] = useState(0);
   const blogRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    const stampLocalAssets = () => {
+      document.querySelectorAll<HTMLImageElement>('img[src^="/assets/"]').forEach((image) => {
+        if (!image.src.includes('?v=')) image.src = `${image.getAttribute('src')}?v=f3ba7b3`;
+      });
+      document.querySelectorAll<HTMLElement>('[style]').forEach((element) => {
+        const background = element.style.backgroundImage;
+        if (background.includes('/assets/') && !background.includes('?v=')) {
+          element.style.backgroundImage = background.replace(/(\/assets\/[^)"']+)/g, '$1?v=f3ba7b3');
+        }
+      });
+    };
+    stampLocalAssets();
+  }, []);
+
   const onBlogScroll = () => {
     const el = blogRef.current;
     if (!el || !el.firstElementChild) return;
