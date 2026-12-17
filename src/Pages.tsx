@@ -377,6 +377,12 @@ export const products = [
   { slug: "wood-art-oak-carbonised-dark", name: "Wood Art – Oak Carbonised Dark", category: "Engineered Floors", image: "/assets/product-5.jpg" },
   { slug: "wood-art-oak-carbonised-light", name: "Wood Art – Oak Carbonised Light", category: "Engineered Floors", image: "/assets/interior-light.jpg" },
   { slug: "wood-art-oak-castle-grey", name: "Wood Art – Oak Castle Grey", category: "Engineered Floors", image: "/assets/interior-dark.jpg" },
+  { slug: "american-walnut-hardwood", name: "American Walnut Hardwood", category: "Hardwood Floors", image: "/assets/interior-dark.jpg" },
+  { slug: "bamboo-solid-wood", name: "Bamboo Solid Wood", category: "Hardwood Floors", image: "/assets/interior-light.jpg" },
+  { slug: "ipe-exterior-wood", name: "IPE Exterior Wood", category: "Hardwood Floors", image: "/assets/exterior-deck.jpg" },
+  { slug: "thermo-pine-exterior-wood", name: "Thermo Pine Exterior Wood", category: "Hardwood Floors", image: "/assets/exterior-cladding.jpg" },
+  { slug: "balterio-laminate-flooring", name: "Balterio Laminate Flooring", category: "Laminate Floors", image: "/assets/products-grid.png" },
+  { slug: "laminate-flooring-classic", name: "Laminate Flooring – Classic Range", category: "Laminate Floors", image: "/assets/interior-light.jpg" },
   {
     slug: "wpc-cladding",
     name: "WPC Cladding",
