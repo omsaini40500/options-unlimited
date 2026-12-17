@@ -417,7 +417,7 @@ function HomePage() {
               ["04", "Workplaces"],
               ["05", "Architecture"],
             ].map(([number, label]) => (
-              <div className="client-type" key={label}>
+              <a className="client-type" href="/services" key={label} aria-label={`View services for ${label} projects`}>
                 <div className="client-type-top">
                   <small>{number}</small>
                   <i>
@@ -426,7 +426,7 @@ function HomePage() {
                 </div>
                 <span>{label}</span>
                 <b />
-              </div>
+              </a>
             ))}
           </div>
         </section>

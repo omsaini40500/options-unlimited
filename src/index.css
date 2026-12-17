@@ -901,6 +901,9 @@ h2 em {
   display: flex;
   flex-direction: column;
   background: var(--cream);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
   transition:
     background 0.4s ease,
     color 0.4s ease;
@@ -950,6 +953,10 @@ h2 em {
   background: #e4c49c;
   border-color: #e4c49c;
   transform: rotate(-45deg);
+}
+.client-type:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: -3px;
 }
 .client-type:hover b {
   width: 70px;
