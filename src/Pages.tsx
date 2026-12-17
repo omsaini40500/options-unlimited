@@ -402,11 +402,37 @@ export const products = [
 ];
 
 function ProductsContent() {
-  const [activeCategory, setActiveCategory] = useState("All products");
-  const categories = ["All products", "Engineered Floors", "Exterior / WPC"];
+  const collectionParam = new URLSearchParams(window.location.search).get("collection")?.toLowerCase() || "all";
+  const collectionLabels: Record<string, string> = {
+    "all": "All products",
+    "engineered-floors": "Engineered Floors",
+    "hardwood-floors": "Hardwood Floors",
+    "laminate-floors": "Laminate Floors",
+    "exterior-wpc": "Exterior / WPC",
+  };
+  const initialCategory = collectionLabels[collectionParam] || "All products";
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
+  const categories = ["All products", ...Array.from(new Set(products.map((item) => item.category))), "Hardwood Floors", "Laminate Floors"];
   const visibleProducts = activeCategory === "All products"
     ? products
     : products.filter((item) => item.category === activeCategory);
+
+  const selectCategory = (category: string) => {
+    setActiveCategory(category);
+    const collection = category === "All products"
+      ? "all"
+      : Object.entries(collectionLabels).find(([, label]) => label === category)?.[0] || "all";
+    window.history.pushState({}, "", collection === "all" ? "/products" : `/products?collection=${collection}`);
+  };
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const collection = new URLSearchParams(window.location.search).get("collection")?.toLowerCase() || "all";
+      setActiveCategory(collectionLabels[collection] || "All products");
+    };
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, []);
 
   return (
     <>
@@ -421,7 +447,7 @@ function ProductsContent() {
               <button
                 key={category}
                 className={activeCategory === category ? "active" : ""}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => selectCategory(category)}
                 type="button"
               >
                 {category}
@@ -430,24 +456,33 @@ function ProductsContent() {
           </div>
           <span>{visibleProducts.length} products</span>
         </div>
-        <div className="inner-product-grid">
-          {visibleProducts.map((item) => (
-            <a className="inner-product" href={`/products/${item.slug}`} key={item.name} aria-label={`View ${item.name}`}>
-              <div className="inner-product-image">
-                <img src={item.image} alt={item.name} />
-                <span>View product <Arrow size={16} /></span>
-              </div>
-              <div className="inner-product-meta">
-                <div className="eyebrow"><span /> {item.category}</div>
-                <h3>{item.name}</h3>
-                <div className="inner-product-bottom">
-                  <span>Available on enquiry</span>
-                  <span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span>
+        {visibleProducts.length > 0 ? (
+          <div className="inner-product-grid">
+            {visibleProducts.map((item) => (
+              <a className="inner-product" href={`/products/${item.slug}`} key={item.name} aria-label={`View ${item.name}`}>
+                <div className="inner-product-image">
+                  <img src={item.image} alt={item.name} />
+                  <span>View product <Arrow size={16} /></span>
                 </div>
-              </div>
-            </a>
-          ))}
-        </div>
+                <div className="inner-product-meta">
+                  <div className="eyebrow"><span /> {item.category}</div>
+                  <h3>{item.name}</h3>
+                  <div className="inner-product-bottom">
+                    <span>Available on enquiry</span>
+                    <span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div className="product-empty">
+            <span>Collection update</span>
+            <h3>No products are currently listed in this collection.</h3>
+            <p>View the complete catalogue or contact our team for current availability.</p>
+            <button className="button dark-button" type="button" onClick={() => selectCategory("All products")}>View All Products <Arrow /></button>
+          </div>
+        )}
       </section>
       <section className="inner-cta">
         <div className="eyebrow light"><span /> Need a little direction?</div>

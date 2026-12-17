@@ -121,10 +121,10 @@ const slides = [
 ];
 
 const categories = [
-  ["Engineered Floors", "/assets/interior-light.jpg"],
-  ["Hardwood Floors", "/assets/interior-dark.jpg"],
-  ["Laminate Floors", "/assets/interior-light.jpg"],
-  ["Exterior Woods", "/assets/exterior-deck.jpg"],
+  ["Engineered Floors", "engineered-floors", "/assets/interior-light.jpg"],
+  ["Hardwood Floors", "hardwood-floors", "/assets/interior-dark.jpg"],
+  ["Laminate Floors", "laminate-floors", "/assets/interior-light.jpg"],
+  ["Exterior Woods", "exterior-wpc", "/assets/exterior-deck.jpg"],
 ];
 
 const benefits = [
@@ -370,10 +370,10 @@ function HomePage() {
             text="Thoughtfully sourced flooring and exterior solutions for spaces that demand distinction."
           />
           <div className="category-grid">
-            {categories.map(([name, image], i) => (
+            {categories.map(([name, collection, image], i) => (
               <a
                 className={`category-card category-${i + 1}`}
-                href="/products"
+                href={`/products?collection=${collection}`}
                 aria-label={`Explore ${name}`}
                 key={name}
               >
@@ -389,6 +389,7 @@ function HomePage() {
               </a>
             ))}
           </div>
+          <a className="collection-view-all" href="/products">View All Products <Icon name="arrow" size={17} /></a>
         </section>
 
         <section className="clients">
