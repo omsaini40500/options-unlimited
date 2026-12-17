@@ -371,17 +371,22 @@ function HomePage() {
           />
           <div className="category-grid">
             {categories.map(([name, image], i) => (
-              <article className={`category-card category-${i + 1}`} key={name}>
+              <a
+                className={`category-card category-${i + 1}`}
+                href="/products"
+                aria-label={`Explore ${name}`}
+                key={name}
+              >
                 <img src={image} alt={`${name} application`} />
                 <div className="category-overlay" />
                 <div className="category-copy">
                   <span>0{i + 1}</span>
                   <h3>{name}</h3>
-                  <button onClick={() => navigateToPage("Products")}>
+                  <span className="category-explore">
                     Explore <Icon name="arrow" size={17} />
-                  </button>
+                  </span>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </section>

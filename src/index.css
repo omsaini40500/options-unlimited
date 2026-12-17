@@ -503,6 +503,8 @@ h2 em {
   min-height: 0;
   color: white;
   background: #4c443b;
+  text-decoration: none;
+  cursor: pointer;
 }
 .category-card img {
   width: 100%;
@@ -510,8 +512,13 @@ h2 em {
   object-fit: cover;
   transition: transform 0.8s cubic-bezier(0.2, 0.6, 0.3, 1);
 }
-.category-card:hover img {
+.category-card:hover img,
+.category-card:focus-visible img {
   transform: scale(1.045);
+}
+.category-card:focus-visible {
+  outline: 2px solid #d5ae7d;
+  outline-offset: 3px;
 }
 .category-overlay {
   position: absolute;
@@ -534,14 +541,11 @@ h2 em {
   max-width: 270px;
   font: 500 clamp(22px, 2vw, 30px)/1.1 "Playfair Display";
 }
-.category-copy button {
-  border: 0;
-  background: none;
-  color: white;
-  padding: 0;
+.category-explore {
   display: flex;
   align-items: center;
   gap: 10px;
+  color: white;
   font: 500 9px/1 "Manrope";
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -555,10 +559,10 @@ h2 em {
 .category-3 img {
   object-position: 35% center;
 }
-.category-copy button svg {
+.category-explore svg {
   transition: transform 0.3s ease;
 }
-.category-card:hover .category-copy button svg {
+.category-card:hover .category-explore svg {
   transform: translateX(5px);
 }
 
@@ -2552,6 +2556,14 @@ h2 em {
 }
 .inner-product {
   min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  color: var(--ink);
+  text-decoration: none;
+}
+.inner-product-meta {
+  display: grid;
+  grid-template-rows: 16px 72px 46px;
 }
 .inner-product-image {
   position: relative;
@@ -2567,8 +2579,13 @@ h2 em {
   object-fit: cover;
   transition: transform 0.6s ease;
 }
-.inner-product-image:hover img {
+.inner-product-image:hover img,
+.inner-product:focus-visible .inner-product-image img {
   transform: scale(1.035);
+}
+.inner-product:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
 }
 .inner-product-image > span {
   position: absolute;
@@ -2614,6 +2631,7 @@ h2 em {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.inner-product-arrow,
 .inner-product-bottom .text-link {
   width: 34px;
   height: 34px;
@@ -3261,6 +3279,14 @@ h2 em {
   .inner-blog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 34px 14px;
+  }
+  .inner-product-meta {
+    grid-template-rows: 16px 96px 46px;
+  }
+  .inner-product h3 {
+    height: 96px;
+    min-height: 96px;
+    font-size: 17px;
   }
   .inner-collection-image {
     height: 340px;

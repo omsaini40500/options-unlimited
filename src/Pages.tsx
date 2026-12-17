@@ -432,20 +432,20 @@ function ProductsContent() {
         </div>
         <div className="inner-product-grid">
           {visibleProducts.map((item) => (
-            <article className="inner-product" key={item.name}>
-              <a href={`/products/${item.slug}`} className="inner-product-image">
+            <a className="inner-product" href={`/products/${item.slug}`} key={item.name} aria-label={`View ${item.name}`}>
+              <div className="inner-product-image">
                 <img src={item.image} alt={item.name} />
                 <span>View product <Arrow size={16} /></span>
-              </a>
+              </div>
               <div className="inner-product-meta">
                 <div className="eyebrow"><span /> {item.category}</div>
                 <h3>{item.name}</h3>
                 <div className="inner-product-bottom">
                   <span>Available on enquiry</span>
-                  <a className="text-link" href={`/products/${item.slug}`} aria-label={`View ${item.name}`}><Arrow size={16} /></a>
+                  <span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span>
                 </div>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>
@@ -654,16 +654,17 @@ export function ProductDetailPage({ slug }: { slug: string }) {
             </div>
             <div className="inner-product-grid">
               {categoryProducts.map((item) => (
-                <article className="inner-product" key={item.slug}>
-                  <a href={`/products/${item.slug}`} className="inner-product-image">
+                <a className="inner-product related-product" href={`/products/${item.slug}`} key={item.slug} aria-label={`Explore ${item.name}`}>
+                  <div className="inner-product-image">
                     <img src={item.image} alt={item.name} />
                     <span>View product <Arrow size={16} /></span>
-                  </a>
+                  </div>
                   <div className="inner-product-meta">
                     <div className="eyebrow"><span /> {item.category}</div>
                     <h3>{item.name}</h3>
+                    <div className="inner-product-bottom"><span>Explore Product</span><span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span></div>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
           </section>
