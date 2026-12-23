@@ -498,7 +498,7 @@ function BeforeAfterSlider() {
       </div>
       <div
         ref={containerRef}
-        style={{ position: "relative", width: "100%", height: 480, overflow: "hidden", cursor: "ew-resize", userSelect: "none" }}
+        style={{ position: "relative", width: "100%", height: "min(480px, 60vw)", minHeight: 260, overflow: "hidden", cursor: "ew-resize", userSelect: "none" }}
         onPointerDown={(e) => { dragging.current = true; (e.target as HTMLElement).setPointerCapture(e.pointerId); update(e.clientX); }}
         onPointerMove={(e) => { if (dragging.current) update(e.clientX); }}
         onPointerUp={() => { dragging.current = false; }}
