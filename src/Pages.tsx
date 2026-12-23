@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 export type PageKey = "about-us" | "collections" | "products" | "services" | "blog" | "contact-us";
 
@@ -60,7 +60,6 @@ const navigation = [
   ["Home", "/"],
   ["About Us", "/about-us"],
   ["Collections", "/collections"],
-  ["Products", "/products"],
   ["Services", "/services"],
   ["Blog", "/blog"],
   ["Contact Us", "/contact-us"],
@@ -480,9 +479,46 @@ const pastProjects = [
   "The Oberoi Amarvilas, Agra",
 ];
 
+function BeforeAfterSlider() {
+  const [pos, setPos] = useState(50);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+  const update = (clientX: number) => {
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setPos(Math.min(100, Math.max(0, pct)));
+  };
+  return (
+    <section className="section" style={{ background: "#f5f1ea" }}>
+      <div className="section-intro">
+        <div><div className="eyebrow"><span /> THE TRANSFORMATION</div><h2>See the Beauty of <em>Restoration.</em></h2></div>
+        <p>From worn and weathered surfaces to beautifully restored floors. Discover the difference professional flooring care can make.</p>
+      </div>
+      <div
+        ref={containerRef}
+        style={{ position: "relative", width: "100%", height: 480, overflow: "hidden", cursor: "ew-resize", userSelect: "none" }}
+        onPointerDown={(e) => { dragging.current = true; (e.target as HTMLElement).setPointerCapture(e.pointerId); update(e.clientX); }}
+        onPointerMove={(e) => { if (dragging.current) update(e.clientX); }}
+        onPointerUp={() => { dragging.current = false; }}
+      >
+        <img src="/assets/interior-dark.jpg" alt="before" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+          <img src="https://static.wixstatic.com/media/9ebeba_130bcd8cc2dc4cfaafb4c287c372b951~mv2.jpg/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/9ebeba_130bcd8cc2dc4cfaafb4c287c372b951~mv2.jpg?utm_source=chatgpt.com" alt="after" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </div>
+        <span style={{ position: "absolute", left: 16, top: 16, background: "rgba(0,0,0,.5)", color: "#fff", padding: "4px 10px", borderRadius: 4, fontSize: 12 }}>BEFORE</span>
+        <span style={{ position: "absolute", right: 16, top: 16, background: "rgba(0,0,0,.5)", color: "#fff", padding: "4px 10px", borderRadius: 4, fontSize: 12 }}>AFTER</span>
+        <div style={{ position: "absolute", top: 0, bottom: 0, left: `${pos}%`, width: 2, background: "#b8965a", transform: "translateX(-50%)" }} />
+      </div>
+    </section>
+  );
+}
+
 function ServicesContent() {
   return (
     <>
+      <BeforeAfterSlider />
       <section className="section inner-services">
         <div className="section-intro">
           <div><div className="eyebrow"><span /> Here when you need us</div><h2>Expertise at <em>every step.</em></h2></div>

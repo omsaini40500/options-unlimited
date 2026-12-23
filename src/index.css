@@ -1597,16 +1597,13 @@ h2 em {
     margin-top: 20px;
   }
   .category-grid {
-    display: flex;
-    overflow-x: auto;
-    gap: 11px;
-    margin-right: -20px;
-    padding-right: 20px;
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
   .category-card {
-    flex: 0 0 82vw;
-    height: 430px;
+    flex: none;
+    height: 330px;
   }
   .category-copy {
     left: 22px;
@@ -3406,3 +3403,5 @@ h2 em {
     justify-content: space-between;
   }
 }
+
+.whatsapp-float { position: fixed; right: 24px; bottom: 24px; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,.25); z-index: 9999; }
