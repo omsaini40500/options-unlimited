@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { collections, products } from "./productsData";
+export { products };
 
 export type PageKey = "about-us" | "collections" | "products" | "services" | "blog" | "contact-us";
 
@@ -321,114 +323,41 @@ function AboutContent() {
   );
 }
 
-export const products = [
-  {
-    slug: "bole-floor",
-    name: "Bole Floor",
-    category: "Engineered Floors",
-    image: "/assets/product-1.jpg",
-    description: "Bole Floor Curve 8 Collection, featuring curved smoked European oak planks manufactured in Denmark.",
-    specs: [
-      ["Finish", "Curved planks"],
-      ["Wood species", "Smoked European Oak"],
-      ["Manufacture", "Made in Denmark"],
-      ["Size", "1800 × 260 × 12 mm"],
-    ],
-  },
-  {
-    slug: "metallic-classic-bronze-h8",
-    name: "Metallic Collection – Classic Bronze H8",
-    category: "Engineered Floors",
-    image: "/assets/product-2.jpg",
-    description: "An engineered European oak floor from the Woodwalk Metallic Collection, with a classic bronze finish and click-lock system.",
-    specs: [
-      ["Wood species", "European Oak"],
-      ["Type", "Engineered floor"],
-      ["Lock system", "Click lock"],
-      ["Size", "2200 × 220 × 15/4 mm"],
-      ["Coverage", "31.25 sq.ft. per box"],
-    ],
-  },
-  { slug: "metallic-precious-silver-d8", name: "Metallic Collection – Precious Silver D8", category: "Engineered Floors", image: "/assets/product-3.jpg" },
-  { slug: "metallic-rustic-copper-g8", name: "Metallic Collection – Rustic Copper G8", category: "Engineered Floors", image: "/assets/product-4.jpg" },
-  { slug: "metallic-rich-bronze-a8", name: "Metallic Collection – Rich Bronze A8", category: "Engineered Floors", image: "/assets/product-5.jpg" },
-  { slug: "rectangle-square-oak-mixed-brown", name: "Rectangle Square – Oak Mixed Brown", category: "Engineered Floors", image: "/assets/interior-dark.jpg" },
-  { slug: "rectangle-square-oak-mixed-natural", name: "Rectangle Square – Oak Mixed Natural", category: "Engineered Floors", image: "/assets/interior-light.jpg" },
-  { slug: "rectangle-square-oak-mink-grey", name: "Rectangle Square – Oak Mink Grey", category: "Engineered Floors", image: "/assets/products-grid.png" },
-  { slug: "wood-art-merbau", name: "Wood Art – Merbau", category: "Engineered Floors", image: "/assets/architecture-grid.png" },
-  {
-    slug: "wood-art-american-walnut-brushed",
-    name: "Wood Art – American Walnut Brushed",
-    category: "Engineered Floors",
-    image: "/assets/product-1.jpg",
-    description: "Brushed American walnut engineered flooring from the Wood Art Collection, supplied with a click-lock system.",
-    specs: [
-      ["Wood species", "American Walnut"],
-      ["Type", "Engineered floor"],
-      ["Lock system", "Click lock"],
-      ["Size", "1900 × 190 × 15/3 mm"],
-      ["Coverage", "23.32 sq.ft. per box"],
-    ],
-  },
-  { slug: "wood-art-ash-jasan", name: "Wood Art – Ash Jasan", category: "Engineered Floors", image: "/assets/product-2.jpg" },
-  { slug: "wood-art-kaya-kuku", name: "Wood Art – Kaya Kuku", category: "Engineered Floors", image: "/assets/product-3.jpg" },
-  { slug: "wood-art-oak-brown", name: "Wood Art – Oak Brown", category: "Engineered Floors", image: "/assets/product-4.jpg" },
-  { slug: "wood-art-oak-carbonised-dark", name: "Wood Art – Oak Carbonised Dark", category: "Engineered Floors", image: "/assets/product-5.jpg" },
-  { slug: "wood-art-oak-carbonised-light", name: "Wood Art – Oak Carbonised Light", category: "Engineered Floors", image: "/assets/interior-light.jpg" },
-  { slug: "wood-art-oak-castle-grey", name: "Wood Art – Oak Castle Grey", category: "Engineered Floors", image: "/assets/interior-dark.jpg" },
-  { slug: "american-walnut-hardwood", name: "American Walnut Hardwood", category: "Hardwood Floors", image: "/assets/interior-dark.jpg" },
-  { slug: "bamboo-solid-wood", name: "Bamboo Solid Wood", category: "Hardwood Floors", image: "/assets/interior-light.jpg" },
-  { slug: "ipe-exterior-wood", name: "IPE Exterior Wood", category: "Hardwood Floors", image: "/assets/exterior-deck.jpg" },
-  { slug: "thermo-pine-exterior-wood", name: "Thermo Pine Exterior Wood", category: "Hardwood Floors", image: "/assets/exterior-cladding.jpg" },
-  { slug: "balterio-laminate-flooring", name: "Balterio Laminate Flooring", category: "Laminate Floors", image: "/assets/products-grid.png" },
-  { slug: "laminate-flooring-classic", name: "Laminate Flooring – Classic Range", category: "Laminate Floors", image: "/assets/interior-light.jpg" },
-  {
-    slug: "wpc-cladding",
-    name: "WPC Cladding",
-    category: "Exterior / WPC",
-    image: "/assets/exterior-cladding.jpg",
-    description: "Low-maintenance co-extruded WPC exterior cladding with anti-UV protection, matching starter profiles and outside corners.",
-    specs: [
-      ["Size", "2400 × 213 × 25 mm"],
-      ["Coverage", "33.10 sq.ft. per box"],
-      ["Coverage", "5.52 sq.ft. per plank"],
-      ["Pack", "6 planks per box"],
-      ["Emission", "EO formaldehyde emission"],
-      ["Certification", "SGS test certified"],
-      ["Material", "100% recyclable and eco-friendly"],
-    ],
-  },
-  {
-    slug: "wpc-decks",
-    name: "WPC Decks",
-    category: "Exterior / WPC",
-    image: "/assets/exterior-deck.jpg",
-    description: "WPC decking with a natural texture and groove finish, designed for an invisible installation system over an aluminium substructure.",
-    specs: [
-      ["Size", "25 × 140 × 2400 mm"],
-      ["Finish", "Natural texture / grooves"],
-      ["Weight", "2.80 kg per metre"],
-      ["Substructure", "Aluminium"],
-      ["Installation", "Invisible technology"],
-      ["Fixing", "Stainless steel powder-coated screw system"],
-    ],
-  },
-];
-
 function ProductsContent() {
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const categoryList = ["All", ...collections.map((c) => c.category)];
+  const filteredProducts =
+    activeCategory === "All"
+      ? products
+      : products.filter((item) => item.category === activeCategory);
+
   return (
     <>
       <section className="section inner-products">
         <div className="section-intro">
           <div><div className="eyebrow"><span /> Complete catalogue</div><h2>All <em>products</em></h2></div>
-          <p>Browse the complete range of flooring and exterior products available from Options Unlimited.</p>
+          <p>Browse the complete range of flooring, designer parquet, cladding and decking products available from Options Unlimited.</p>
         </div>
         <div className="product-toolbar">
-          <span>{products.length} products</span>
+          <span>{filteredProducts.length} products</span>
+          <div className="product-filters" role="tablist" aria-label="Filter products by collection">
+            {categoryList.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === cat}
+                className={activeCategory === cat ? "active" : undefined}
+                onClick={() => setActiveCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="inner-product-grid">
-          {products.map((item) => (
-            <a className="inner-product" href={`/products/${item.slug}`} key={item.name} aria-label={`View ${item.name}`}>
+          {filteredProducts.map((item) => (
+            <a className="inner-product" href={`/products/${item.slug}`} key={item.slug} aria-label={`View ${item.name}`}>
               <div className="inner-product-image">
                 <img src={item.image} alt={item.name} />
                 <span>View product <Arrow size={16} /></span>
@@ -437,7 +366,7 @@ function ProductsContent() {
                 <div className="eyebrow"><span /> {item.category}</div>
                 <h3>{item.name}</h3>
                 <div className="inner-product-bottom">
-                  <span>Available on enquiry</span>
+                  <span>{item.specs[1]?.[1] ?? "Available on enquiry"}</span>
                   <span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span>
                 </div>
               </div>
@@ -455,105 +384,450 @@ function ProductsContent() {
 }
 
 const services = [
-  ["01", "Scratch removal", "Remove scratches from old natural wood floors and restore their appearance using Swedish machines and products."],
-  ["02", "Colour restoration", "Change the colour of an existing natural wood floor to give it a renewed and cohesive finish."],
-  ["03", "Professional cleaning", "Clean wooden floors with professional Bona power scrubber equipment and a trained handling team."],
-  ["04", "Deck & cladding care", "Oil and maintain exterior wooden decks and cladding to protect them and restore their character."],
-  ["05", "Maintenance products", "Choose appropriate wooden flooring maintenance products for ongoing care and protection."],
+  {
+    number: "01",
+    title: "Scratch removal",
+    method: "Swedish Dust-Free Sanding",
+    text: "Remove surface scratches, scuffs and wear from old natural wood floors and restore their original grain using Swedish machines and finishes.",
+  },
+  {
+    number: "02",
+    title: "Colour restoration",
+    method: "Custom Tone & Stain",
+    text: "Transform or refresh the colour of an existing natural wood floor to achieve a renewed, cohesive architectural tone across your space.",
+  },
+  {
+    number: "03",
+    title: "Professional cleaning",
+    method: "Bona Power Scrubber",
+    text: "Deep-clean engineered and solid wooden floors with professional Bona power scrubber equipment operated by our trained handling team.",
+  },
+  {
+    number: "04",
+    title: "Deck & cladding care",
+    method: "Exterior UV & Weather Shield",
+    text: "Oil, clean and maintain exterior wooden decks and facade cladding to protect them against sun and rain while restoring natural character.",
+  },
+  {
+    number: "05",
+    title: "Maintenance products",
+    method: "Ongoing Surface Care",
+    text: "Select tailored wooden flooring cleaners, oils and protective care kits for effortless day-to-day maintenance and long-term durability.",
+  },
 ];
 
-const pastProjects = [
-  "Hotel ITC Grand Bharat, Manesar",
-  "Prakriti Farm, New Delhi",
-  "Nirvana Country, Gurugram",
-  "Hyatt Hotel, New Delhi",
-  "Prithvi Raj, New Delhi",
-  "Model Town, New Delhi",
-  "Baani Group, Gurugram",
-  "China Town Restaurant, Gurugram",
-  "Leela Hotel, Karkardooma",
-  "Niti Bagh, New Delhi",
-  "Apple Store, Bengaluru",
-  "Kailash Colony, New Delhi",
-  "Taj Falaknuma Palace, Hyderabad",
-  "The Oberoi Amarvilas, Agra",
+type ProjectShowcaseItem = {
+  id: string;
+  name: string;
+  location: string;
+  service: string;
+  category: string;
+  scope: string;
+  image: string;
+};
+
+const pastProjects: ProjectShowcaseItem[] = [
+  {
+    id: "01",
+    name: "Hotel ITC Grand Bharat",
+    location: "Manesar, Haryana",
+    service: "Scratch Removal & Refinishing",
+    category: "Scratch removal",
+    scope: "Full suite hardwood sanding and satin matte protective coating.",
+    image: "/assets/interior-dark.jpg",
+  },
+  {
+    id: "02",
+    name: "Taj Falaknuma Palace",
+    location: "Hyderabad, Telangana",
+    service: "Colour Restoration",
+    category: "Colour restoration",
+    scope: "Heritage timber floor tone revival and hand-finished sealing.",
+    image: "/assets/interior-light.jpg",
+  },
+  {
+    id: "03",
+    name: "The Oberoi Amarvilas",
+    location: "Agra, Uttar Pradesh",
+    service: "Professional Cleaning",
+    category: "Professional cleaning",
+    scope: "Deep Bona power-scrubber treatment across luxury guest corridors.",
+    image: "/assets/product-1.jpg",
+  },
+  {
+    id: "04",
+    name: "Apple Store",
+    location: "Bengaluru, Karnataka",
+    service: "Professional Cleaning",
+    category: "Professional cleaning",
+    scope: "High-traffic commercial wood floor deep cleaning and matte care.",
+    image: "/assets/product-2.jpg",
+  },
+  {
+    id: "05",
+    name: "Hyatt Hotel",
+    location: "New Delhi",
+    service: "Scratch Removal",
+    category: "Scratch removal",
+    scope: "Ballroom & lounge wood floor scratch removal with Swedish machines.",
+    image: "/assets/product-3.jpg",
+  },
+  {
+    id: "06",
+    name: "Prakriti Farm",
+    location: "New Delhi",
+    service: "Deck & Cladding Care",
+    category: "Deck & cladding care",
+    scope: "Exterior timber deck oiling and weather-resistant facade care.",
+    image: "/assets/exterior-deck.jpg",
+  },
+  {
+    id: "07",
+    name: "Leela Hotel",
+    location: "Karkardooma, New Delhi",
+    service: "Colour Restoration",
+    category: "Colour restoration",
+    scope: "Uniform warm-walnut colour restoration for hospitality suites.",
+    image: "/assets/product-4.jpg",
+  },
+  {
+    id: "08",
+    name: "Nirvana Country",
+    location: "Gurugram, Haryana",
+    service: "Deck & Cladding Care",
+    category: "Deck & cladding care",
+    scope: "Villa patio decking restoration and UV protective oil finish.",
+    image: "/assets/exterior-cladding.jpg",
+  },
+  {
+    id: "09",
+    name: "Baani Group",
+    location: "Gurugram, Haryana",
+    service: "Professional Cleaning",
+    category: "Professional cleaning",
+    scope: "Corporate lobby wood surface cleaning and maintenance program.",
+    image: "/assets/product-5.jpg",
+  },
+  {
+    id: "10",
+    name: "China Town Restaurant",
+    location: "Gurugram, Haryana",
+    service: "Scratch Removal",
+    category: "Scratch removal",
+    scope: "Dining floor scuff removal and slip-resistant commercial finish.",
+    image: "/assets/interior-dark.jpg",
+  },
+  {
+    id: "11",
+    name: "Prithvi Raj Residence",
+    location: "New Delhi",
+    service: "Colour Restoration",
+    category: "Colour restoration",
+    scope: "Bespoke natural oak colour renewal across living spaces.",
+    image: "/assets/interior-light.jpg",
+  },
+  {
+    id: "12",
+    name: "Model Town Residence",
+    location: "New Delhi",
+    service: "Scratch Removal",
+    category: "Scratch removal",
+    scope: "Complete residential parquet sanding and dust-free refinishing.",
+    image: "/assets/product-1.jpg",
+  },
+  {
+    id: "13",
+    name: "Niti Bagh Residence",
+    location: "New Delhi",
+    service: "Deck & Cladding Care",
+    category: "Deck & cladding care",
+    scope: "Terrace hardwood deck cleaning and deep nourishing oil coat.",
+    image: "/assets/exterior-deck.jpg",
+  },
+  {
+    id: "14",
+    name: "Kailash Colony Residence",
+    location: "New Delhi",
+    service: "Maintenance & Care",
+    category: "Professional cleaning",
+    scope: "Scheduled wood floor conditioning and protective polish care.",
+    image: "/assets/product-2.jpg",
+  },
 ];
 
-function BeforeAfterSlider() {
-  const [pos, setPos] = useState(50);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
-  const update = (clientX: number) => {
-    const el = containerRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const pct = ((clientX - rect.left) / rect.width) * 100;
-    setPos(Math.min(100, Math.max(0, pct)));
-  };
+const restorationSteps = [
+  {
+    step: "01",
+    title: "Site inspection & free demo",
+    text: "Our team visits your home, hotel or commercial space to assess the wood condition and demonstrate restoration results on a sample patch.",
+  },
+  {
+    step: "02",
+    title: "Swedish precision restoration",
+    text: "Using dust-controlled Swedish sanding and Bona power-scrubber systems, we remove scratches, deep dirt or faded finishes.",
+  },
+  {
+    step: "03",
+    title: "Seal, protect & maintain",
+    text: "We apply durable matte, satin or UV-oil finishes and equip you with the right maintenance products for lasting beauty.",
+  },
+];
+
+function LocationPin() {
   return (
-    <section className="section" style={{ background: "#f5f1ea" }}>
-      <div className="section-intro">
-        <div><div className="eyebrow"><span /> THE TRANSFORMATION</div><h2>See the Beauty of <em>Restoration.</em></h2></div>
-        <p>From worn and weathered surfaces to beautifully restored floors. Discover the difference professional flooring care can make.</p>
-      </div>
-      <div
-        ref={containerRef}
-        style={{ position: "relative", width: "100%", height: "min(480px, 60vw)", minHeight: 260, overflow: "hidden", cursor: "ew-resize", userSelect: "none" }}
-        onPointerDown={(e) => { dragging.current = true; (e.target as HTMLElement).setPointerCapture(e.pointerId); update(e.clientX); }}
-        onPointerMove={(e) => { if (dragging.current) update(e.clientX); }}
-        onPointerUp={() => { dragging.current = false; }}
-      >
-        <img src="/assets/interior-dark.jpg" alt="before" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-        <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <img src="https://static.wixstatic.com/media/9ebeba_130bcd8cc2dc4cfaafb4c287c372b951~mv2.jpg/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/9ebeba_130bcd8cc2dc4cfaafb4c287c372b951~mv2.jpg?utm_source=chatgpt.com" alt="after" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        </div>
-        <span style={{ position: "absolute", left: 16, top: 16, background: "rgba(0,0,0,.5)", color: "#fff", padding: "4px 10px", borderRadius: 4, fontSize: 12 }}>BEFORE</span>
-        <span style={{ position: "absolute", right: 16, top: 16, background: "rgba(0,0,0,.5)", color: "#fff", padding: "4px 10px", borderRadius: 4, fontSize: 12 }}>AFTER</span>
-        <div style={{ position: "absolute", top: 0, bottom: 0, left: `${pos}%`, width: 2, background: "#b8965a", transform: "translateX(-50%)" }} />
-      </div>
-    </section>
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11Z" />
+      <circle cx="12" cy="10" r="2.2" />
+    </svg>
   );
 }
 
 function ServicesContent() {
+  const [activeFilter, setActiveFilter] = useState<string>("All");
+  const [activeSlide, setActiveSlide] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const filterOptions = [
+    "All",
+    "Scratch removal",
+    "Colour restoration",
+    "Professional cleaning",
+    "Deck & cladding care",
+  ];
+
+  const visibleProjects =
+    activeFilter === "All"
+      ? pastProjects
+      : pastProjects.filter((item) => item.category === activeFilter);
+
+  const scrollToSlide = (index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const bounded = Math.max(0, Math.min(index, visibleProjects.length - 1));
+    const card = track.children[bounded] as HTMLElement | undefined;
+    if (card) {
+      track.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+      setActiveSlide(bounded);
+    }
+  };
+
+  const handleFilterChange = (filter: string) => {
+    setActiveFilter(filter);
+    setActiveSlide(0);
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track || track.children.length === 0) return;
+    const firstCard = track.children[0] as HTMLElement;
+    const cardStep = firstCard.offsetWidth + 16;
+    if (cardStep <= 0) return;
+    const idx = Math.round(track.scrollLeft / cardStep);
+    setActiveSlide(Math.max(0, Math.min(idx, visibleProjects.length - 1)));
+  };
+
   return (
     <>
-      <BeforeAfterSlider />
       <section className="section inner-services">
         <div className="section-intro">
-          <div><div className="eyebrow"><span /> Here when you need us</div><h2>Expertise at <em>every step.</em></h2></div>
-          <p>Good results begin with the right advice. We help you navigate decisions from first ideas through installation and ongoing care.</p>
+          <div>
+            <div className="eyebrow">
+              <span /> Here when you need us
+            </div>
+            <h2>
+              Expertise at <em>every step.</em>
+            </h2>
+          </div>
+          <p>
+            Good results begin with the right advice. From scratch removal and colour
+            restoration to exterior deck care, we help your surfaces look timeless.
+          </p>
         </div>
-        <div className="inner-service-list">
-          {services.map(([number, title, text]) => (
-            <article key={number}>
-              <span>{number}</span><div><h3>{title}</h3><p>{text}</p></div>
-              <a href="/contact-us" aria-label={`Ask us about ${title}`}><Arrow /></a>
+
+        <div className="svc-card-grid">
+          {services.map((svc) => (
+            <article className="svc-card" key={svc.number}>
+              <div className="svc-card-top">
+                <span className="svc-num">{svc.number}</span>
+                <span className="svc-method">{svc.method}</span>
+              </div>
+              <h3>{svc.title}</h3>
+              <p>{svc.text}</p>
+              <a className="svc-link" href="/contact-us" aria-label={`Ask us about ${svc.title}`}>
+                <span>Request service</span>
+                <Arrow size={16} />
+              </a>
             </article>
           ))}
         </div>
-        <div className="inner-restoration-callout">
-          <div><div className="eyebrow"><span /> Free demo</div><h3>Restore old wood flooring</h3></div>
-          <p>Call our trained flooring restoration team for a free demo at your home, office or hotel.</p>
-          <a href="tel:+919810072116">+91 981 007 2116 <Arrow size={16} /></a>
+
+        <div className="svc-demo-banner">
+          <div className="svc-demo-copy">
+            <div className="eyebrow light">
+              <span /> Free on-site demo
+            </div>
+            <h3>Restore old wood flooring before you replace it.</h3>
+            <p>
+              Call our trained restoration specialists for a complimentary sample demo at
+              your home, office or hospitality property.
+            </p>
+          </div>
+          <div className="svc-demo-actions">
+            <a className="button light-button" href="tel:+919810072116">
+              +91 981 007 2116 <Arrow size={16} />
+            </a>
+            <a className="svc-demo-secondary" href="/contact-us">
+              Book a site visit
+            </a>
+          </div>
         </div>
       </section>
-      <section className="section inner-projects">
-        <div className="section-intro">
-          <div><div className="eyebrow"><span /> Past projects</div><h2>Spaces we have <em>worked on.</em></h2></div>
-          <p>From hotels and restaurants to residences and retail, our team has delivered floor and exterior restoration work across India.</p>
+
+      <section className="section svc-carousel-section" aria-label="Completed Projects Carousel">
+        <div className="svc-carousel-header">
+          <div>
+            <div className="eyebrow">
+              <span /> Project carousel
+            </div>
+            <h2>
+              Projects &amp; services <em>where it’s done.</em>
+            </h2>
+          </div>
+          <div className="svc-carousel-controls">
+            <span className="svc-carousel-counter">
+              {String(activeSlide + 1).padStart(2, "0")} /{" "}
+              {String(visibleProjects.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              className="svc-carousel-btn"
+              onClick={() => scrollToSlide(activeSlide - 1)}
+              disabled={activeSlide === 0}
+              aria-label="Previous project"
+            >
+              <span style={{ display: "inline-flex", transform: "rotate(180deg)" }}>
+                <Arrow size={16} />
+              </span>
+            </button>
+            <button
+              type="button"
+              className="svc-carousel-btn"
+              onClick={() => scrollToSlide(activeSlide + 1)}
+              disabled={activeSlide >= visibleProjects.length - 1}
+              aria-label="Next project"
+            >
+              <Arrow size={16} />
+            </button>
+          </div>
         </div>
-        <div className="inner-project-grid">
-          {pastProjects.map((project, index) => (
-            <div key={project}><span>0{index + 1}</span><strong>{project}</strong></div>
+
+        <div className="svc-filter-bar" role="tablist" aria-label="Filter projects by service">
+          {filterOptions.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              role="tab"
+              aria-selected={activeFilter === filter}
+              className={activeFilter === filter ? "svc-filter-pill active" : "svc-filter-pill"}
+              onClick={() => handleFilterChange(filter)}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+
+        <div
+          className="svc-carousel-track"
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") scrollToSlide(activeSlide + 1);
+            if (e.key === "ArrowLeft") scrollToSlide(activeSlide - 1);
+          }}
+        >
+          {visibleProjects.map((project) => (
+            <article className="svc-project-card" key={project.id}>
+              <div className="svc-project-media">
+                <img src={project.image} alt={`${project.name} — ${project.service}`} />
+                <span className="svc-project-badge">{project.service}</span>
+                <span className="svc-project-index">{project.id}</span>
+              </div>
+              <div className="svc-project-body">
+                <div className="svc-project-location">
+                  <LocationPin />
+                  <span>{project.location}</span>
+                </div>
+                <h3>{project.name}</h3>
+                <p>{project.scope}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="svc-carousel-dots" aria-label="Project slides">
+          {visibleProjects.map((project, idx) => (
+            <button
+              key={project.id}
+              type="button"
+              className={idx === activeSlide ? "svc-dot active" : "svc-dot"}
+              onClick={() => scrollToSlide(idx)}
+              aria-label={`Show ${project.name}`}
+            />
           ))}
         </div>
       </section>
+
+      <section className="section svc-process-section">
+        <div className="section-intro">
+          <div>
+            <div className="eyebrow">
+              <span /> How we work
+            </div>
+            <h2>
+              A calm, three-step <em>restoration process.</em>
+            </h2>
+          </div>
+          <p>
+            Minimal disruption, Swedish-grade equipment and clear communication from
+            inspection to final finish.
+          </p>
+        </div>
+        <div className="svc-process-grid">
+          {restorationSteps.map((item) => (
+            <div className="svc-process-step" key={item.step}>
+              <span>{item.step}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="inner-service-photo">
-        <div className="eyebrow light"><span /> A considered approach</div>
-        <h2>Made to suit your space, <em>not the other way around.</em></h2>
+        <div className="eyebrow light">
+          <span /> A considered approach
+        </div>
+        <h2>
+          Made to suit your space, <em>not the other way around.</em>
+        </h2>
         <p>Every project is different. Let’s talk through yours.</p>
-        <a className="button light-button" href="/contact-us">Start a conversation <Arrow /></a>
+        <a className="button light-button" href="/contact-us">
+          Start a conversation <Arrow />
+        </a>
       </section>
     </>
   );
@@ -648,6 +922,15 @@ export function ProductDetailPage({ slug }: { slug: string }) {
   }
 
   const categoryProducts = products.filter((item) => item.category === product.category && item.slug !== product.slug).slice(0, 3);
+  const productSize = product.specs.find(([label]) => label.startsWith("Size"))?.[1];
+  const whatsappMessage = [
+    `Hello Options Unlimited, I would like to enquire about "${product.name}" (${product.category}).`,
+    productSize ? `Size: ${productSize}.` : null,
+    "Please share pricing, availability and sample details.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const whatsappEnquiryHref = `https://wa.me/919090488848?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <div className="site interior-site">
@@ -664,21 +947,15 @@ export function ProductDetailPage({ slug }: { slug: string }) {
             <div className="product-detail-copy">
               <div className="eyebrow"><span /> {product.category}</div>
               <h1>{product.name}</h1>
-              <p className="product-detail-lead">
-                {"description" in product
-                  ? product.description
-                  : `A product from the ${product.category} range. Enquire with our team for the available finish, format and specifications.`}
-              </p>
+              <p className="product-detail-lead">{product.description}</p>
               <dl className="product-specs">
                 <div><dt>Category</dt><dd>{product.category}</dd></div>
-                {"specs" in product && product.specs
-                  ? product.specs.map(([label, value]) => (
-                      <div key={`${label}-${value}`}><dt>{label}</dt><dd>{value}</dd></div>
-                    ))
-                  : <><div><dt>Availability</dt><dd>Available on enquiry</dd></div><div><dt>Finish</dt><dd>Options available</dd></div></>}
+                {product.specs.map(([label, value]) => (
+                  <div key={`${label}-${value}`}><dt>{label}</dt><dd>{value}</dd></div>
+                ))}
               </dl>
               <div className="product-detail-actions">
-                <a className="button dark-button" href={`/contact-us?product=${encodeURIComponent(product.name)}`}>Enquire about this product <Arrow /></a>
+                <a className="button dark-button" href={whatsappEnquiryHref} target="_blank" rel="noreferrer">Enquire about this product <Arrow /></a>
                 <a className="product-call-link" href="tel:+919090488848">Call +91 909 048 8848</a>
               </div>
             </div>
@@ -713,12 +990,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
   );
 }
 
-const collections = [
-  { slug: "engineered-floors", name: "Engineered Floors", detail: "Natural wood character in carefully constructed engineered formats.", image: "/assets/interior-light.jpg", category: "Engineered Floors" },
-  { slug: "hardwood-floors", name: "Hardwood Floors", detail: "Classic hardwood selections for warm, distinctive interiors.", image: "/assets/interior-dark.jpg", category: "Hardwood Floors" },
-  { slug: "laminate-floors", name: "Laminate Floors", detail: "Versatile laminate surfaces for homes and commercial spaces.", image: "/assets/products-grid.png", category: "Laminate Floors" },
-  { slug: "exterior-wpc", name: "Exterior / WPC", detail: "WPC cladding and deck surfaces for modern exterior applications.", image: "/assets/exterior-deck.jpg", category: "Exterior / WPC" },
-];
+
 
 function CollectionsContent() {
   return (

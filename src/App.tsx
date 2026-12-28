@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import InteriorPage, { CollectionDetailPage, ProductDetailPage, type PageKey } from "./Pages";
+import { products } from "./productsData";
 
 const iconPaths: Record<string, ReactNode> = {
   search: (
@@ -122,10 +123,10 @@ const slides = [
 ];
 
 const categories = [
-  ["Engineered Floors", "engineered-floors", "/assets/interior-light.jpg"],
-  ["Hardwood Floors", "hardwood-floors", "/assets/interior-dark.jpg"],
-  ["Laminate Floors", "laminate-floors", "/assets/interior-light.jpg"],
-  ["Exterior Woods", "exterior-wpc", "/assets/exterior-deck.jpg"],
+  ["Wood N Art Collection", "wood-n-art-collection", "/assets/interior-light.jpg"],
+  ["Herringbone & Chevron", "herringbone-collection", "/assets/product-1.jpg"],
+  ["Hardwood Flooring", "hardwood-flooring", "/assets/interior-dark.jpg"],
+  ["Exterior Decking", "exterior-decking", "/assets/exterior-deck.jpg"],
 ];
 
 const benefits = [
@@ -220,13 +221,13 @@ function HomePage() {
   };
 
   const searchResults = searchQuery.trim()
-    ? [
-        { name: "Bole Floor", slug: "bole-floor" },
-        { name: "Metallic Collection – Classic Bronze H8", slug: "metallic-classic-bronze-h8" },
-        { name: "Wood Art – American Walnut Brushed", slug: "wood-art-american-walnut-brushed" },
-        { name: "WPC Cladding", slug: "wpc-cladding" },
-        { name: "WPC Decks", slug: "wpc-decks" },
-      ].filter((item) => item.name.toLowerCase().includes(searchQuery.trim().toLowerCase()))
+    ? products
+        .filter(
+          (item) =>
+            item.name.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+            item.category.toLowerCase().includes(searchQuery.trim().toLowerCase()),
+        )
+        .slice(0, 12)
     : [];
 
   return (
