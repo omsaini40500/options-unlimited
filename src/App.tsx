@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import InteriorPage, { CollectionDetailPage, ProductDetailPage, type PageKey } from "./Pages";
+import InteriorPage, { CollectionDetailPage, ProductDetailPage, ProjectDetailPage, type PageKey } from "./Pages";
 import { products } from "./productsData";
 
 const iconPaths: Record<string, ReactNode> = {
@@ -123,8 +123,8 @@ const slides = [
 ];
 
 const categories = [
-  ["Wood N Art Collection", "wood-n-art-collection", "/assets/interior-light.jpg"],
-  ["Herringbone & Chevron", "herringbone-collection", "/assets/product-1.jpg"],
+  ["Engineered Floors", "wood-n-art-collection", "/assets/interior-light.jpg"],
+  ["Laminate Floors", "herringbone-collection", "/assets/product-1.jpg"],
   ["Hardwood Flooring", "hardwood-flooring", "/assets/interior-dark.jpg"],
   ["Exterior Decking", "exterior-decking", "/assets/exterior-deck.jpg"],
 ];
@@ -696,10 +696,12 @@ export default function App() {
   const page = pageByPath[pathname];
   const productMatch = pathname.match(/^\/products\/([^/]+)$/);
   const collectionMatch = pathname.match(/^\/collections\/([^/]+)$/);
+  const projectMatch = pathname.match(/^\/projects\/([^/]+)$/);
 
   if (pathname === "/") return <><HomePage /><WhatsAppButton /></>;
   if (collectionMatch) return <><CollectionDetailPage slug={collectionMatch[1]} /><WhatsAppButton /></>;
   if (productMatch) return <><ProductDetailPage slug={productMatch[1]} /><WhatsAppButton /></>;
+  if (projectMatch) return <><ProjectDetailPage slug={projectMatch[1]} /><WhatsAppButton /></>;
   if (!page) return <><HomePage /><WhatsAppButton /></>;
   return <><InteriorPage page={page} /><WhatsAppButton /></>;
 }

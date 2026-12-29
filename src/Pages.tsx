@@ -418,10 +418,13 @@ const services = [
 
 type ProjectShowcaseItem = {
   id: string;
+  slug: string;
   name: string;
   location: string;
   service: string;
   category: string;
+  spaceType: string;
+  systemUsed: string;
   scope: string;
   image: string;
 };
@@ -429,129 +432,171 @@ type ProjectShowcaseItem = {
 const pastProjects: ProjectShowcaseItem[] = [
   {
     id: "01",
+    slug: "hotel-itc-grand-bharat-manesar",
     name: "Hotel ITC Grand Bharat",
     location: "Manesar, Haryana",
     service: "Scratch Removal & Refinishing",
     category: "Scratch removal",
-    scope: "Full suite hardwood sanding and satin matte protective coating.",
-    image: "/assets/interior-dark.jpg",
+    spaceType: "Luxury Hospitality",
+    systemUsed: "Swedish Dust-Free Sanding & Satin Matte Coat",
+    scope: "Full suite hardwood sanding and satin matte protective coating across luxury guest suites.",
+    image: "/assets/projects/itc-grand-bharat.jpg",
   },
   {
     id: "02",
+    slug: "taj-falaknuma-palace-hyderabad",
     name: "Taj Falaknuma Palace",
     location: "Hyderabad, Telangana",
     service: "Colour Restoration",
     category: "Colour restoration",
-    scope: "Heritage timber floor tone revival and hand-finished sealing.",
-    image: "/assets/interior-light.jpg",
+    spaceType: "Heritage Palace Hotel",
+    systemUsed: "Custom Timber Stain & Hand-Finished Sealing",
+    scope: "Heritage timber floor tone revival and hand-finished sealing preserving historic grain.",
+    image: "/assets/projects/taj-falaknuma.jpg",
   },
   {
     id: "03",
+    slug: "the-oberoi-amarvilas-agra",
     name: "The Oberoi Amarvilas",
     location: "Agra, Uttar Pradesh",
     service: "Professional Cleaning",
     category: "Professional cleaning",
-    scope: "Deep Bona power-scrubber treatment across luxury guest corridors.",
-    image: "/assets/product-1.jpg",
+    spaceType: "Luxury Hospitality",
+    systemUsed: "Bona Power Scrubber & Commercial Wood Care",
+    scope: "Deep Bona power-scrubber treatment across luxury guest corridors and lounge areas.",
+    image: "/assets/projects/oberoi-amarvilas.jpg",
   },
   {
     id: "04",
+    slug: "apple-store-bengaluru",
     name: "Apple Store",
     location: "Bengaluru, Karnataka",
     service: "Professional Cleaning",
     category: "Professional cleaning",
-    scope: "High-traffic commercial wood floor deep cleaning and matte care.",
-    image: "/assets/product-2.jpg",
+    spaceType: "Flagship Retail",
+    systemUsed: "Bona Deep Clean & Ultra-Matte Protection",
+    scope: "High-traffic commercial wood floor deep cleaning and matte surface care.",
+    image: "/assets/projects/apple-store-bengaluru.jpg",
   },
   {
     id: "05",
+    slug: "hyatt-hotel-new-delhi",
     name: "Hyatt Hotel",
     location: "New Delhi",
     service: "Scratch Removal",
     category: "Scratch removal",
-    scope: "Ballroom & lounge wood floor scratch removal with Swedish machines.",
-    image: "/assets/product-3.jpg",
+    spaceType: "Luxury Hospitality",
+    systemUsed: "Swedish Precision Sanding & Traffic Finish",
+    scope: "Ballroom & lounge wood floor scratch removal with dust-controlled Swedish machines.",
+    image: "/assets/projects/hyatt-new-delhi.jpg",
   },
   {
     id: "06",
+    slug: "prakriti-farm-new-delhi",
     name: "Prakriti Farm",
     location: "New Delhi",
     service: "Deck & Cladding Care",
     category: "Deck & cladding care",
-    scope: "Exterior timber deck oiling and weather-resistant facade care.",
-    image: "/assets/exterior-deck.jpg",
+    spaceType: "Private Estate",
+    systemUsed: "Exterior UV Decking Oil & Weather Shield",
+    scope: "Exterior timber deck oiling and weather-resistant facade care for outdoor entertaining.",
+    image: "/assets/projects/prakriti-farm.jpg",
   },
   {
     id: "07",
+    slug: "leela-hotel-karkardooma",
     name: "Leela Hotel",
     location: "Karkardooma, New Delhi",
     service: "Colour Restoration",
     category: "Colour restoration",
-    scope: "Uniform warm-walnut colour restoration for hospitality suites.",
-    image: "/assets/product-4.jpg",
+    spaceType: "Luxury Hospitality",
+    systemUsed: "Warm Walnut Toning & Multi-Coat Sealant",
+    scope: "Uniform warm-walnut colour restoration across hospitality suites and public spaces.",
+    image: "/assets/projects/leela-hotel.jpg",
   },
   {
     id: "08",
+    slug: "nirvana-country-gurugram",
     name: "Nirvana Country",
     location: "Gurugram, Haryana",
     service: "Deck & Cladding Care",
     category: "Deck & cladding care",
-    scope: "Villa patio decking restoration and UV protective oil finish.",
-    image: "/assets/exterior-cladding.jpg",
+    spaceType: "Residential Villa",
+    systemUsed: "Deep Deck Scrub & UV Protective Oil",
+    scope: "Villa patio decking restoration and UV protective oil finish against sun and monsoon.",
+    image: "/assets/projects/nirvana-country.jpg",
   },
   {
     id: "09",
+    slug: "baani-group-gurugram",
     name: "Baani Group",
     location: "Gurugram, Haryana",
     service: "Professional Cleaning",
     category: "Professional cleaning",
-    scope: "Corporate lobby wood surface cleaning and maintenance program.",
-    image: "/assets/product-5.jpg",
+    spaceType: "Corporate Headquarters",
+    systemUsed: "Bona Power Scrubber & Scheduled Maintenance",
+    scope: "Corporate lobby wood surface cleaning and ongoing protective maintenance program.",
+    image: "/assets/projects/baani-group.jpg",
   },
   {
     id: "10",
+    slug: "china-town-restaurant-gurugram",
     name: "China Town Restaurant",
     location: "Gurugram, Haryana",
     service: "Scratch Removal",
     category: "Scratch removal",
-    scope: "Dining floor scuff removal and slip-resistant commercial finish.",
-    image: "/assets/interior-dark.jpg",
+    spaceType: "Fine Dining Restaurant",
+    systemUsed: "Swedish Sanding & Slip-Resistant Commercial Coat",
+    scope: "Dining floor scuff removal and slip-resistant commercial finish for heavy daily footfall.",
+    image: "/assets/projects/china-town.jpg",
   },
   {
     id: "11",
+    slug: "prithvi-raj-residence-new-delhi",
     name: "Prithvi Raj Residence",
     location: "New Delhi",
     service: "Colour Restoration",
     category: "Colour restoration",
-    scope: "Bespoke natural oak colour renewal across living spaces.",
-    image: "/assets/interior-light.jpg",
+    spaceType: "Private Residence",
+    systemUsed: "Custom Natural Oak Stain & Matte Lacquer",
+    scope: "Bespoke natural oak colour renewal across formal living and dining spaces.",
+    image: "/assets/projects/prithvi-raj.jpg",
   },
   {
     id: "12",
+    slug: "model-town-residence-new-delhi",
     name: "Model Town Residence",
     location: "New Delhi",
     service: "Scratch Removal",
     category: "Scratch removal",
+    spaceType: "Private Residence",
+    systemUsed: "Dust-Free Parquet Sanding & Satin Finish",
     scope: "Complete residential parquet sanding and dust-free refinishing.",
-    image: "/assets/product-1.jpg",
+    image: "/assets/projects/model-town.jpg",
   },
   {
     id: "13",
+    slug: "niti-bagh-residence-new-delhi",
     name: "Niti Bagh Residence",
     location: "New Delhi",
     service: "Deck & Cladding Care",
     category: "Deck & cladding care",
+    spaceType: "Private Residence",
+    systemUsed: "Exterior Timber Cleaner & Nourishing Deck Oil",
     scope: "Terrace hardwood deck cleaning and deep nourishing oil coat.",
-    image: "/assets/exterior-deck.jpg",
+    image: "/assets/projects/niti-bagh.jpg",
   },
   {
     id: "14",
+    slug: "kailash-colony-residence-new-delhi",
     name: "Kailash Colony Residence",
     location: "New Delhi",
     service: "Maintenance & Care",
     category: "Professional cleaning",
+    spaceType: "Private Residence",
+    systemUsed: "Bona Floor Conditioning & Polish Care",
     scope: "Scheduled wood floor conditioning and protective polish care.",
-    image: "/assets/product-2.jpg",
+    image: "/assets/projects/kailash-colony.jpg",
   },
 ];
 
@@ -760,7 +805,12 @@ function ServicesContent() {
           }}
         >
           {visibleProjects.map((project) => (
-            <article className="svc-project-card" key={project.id}>
+            <a
+              className="svc-project-card"
+              href={`/projects/${project.slug}`}
+              key={project.id}
+              aria-label={`View ${project.name} project details`}
+            >
               <div className="svc-project-media">
                 <img src={project.image} alt={`${project.name} — ${project.service}`} />
                 <span className="svc-project-badge">{project.service}</span>
@@ -773,8 +823,11 @@ function ServicesContent() {
                 </div>
                 <h3>{project.name}</h3>
                 <p>{project.scope}</p>
+                <span className="svc-project-link">
+                  View project <Arrow size={15} />
+                </span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
 
@@ -990,7 +1043,104 @@ export function ProductDetailPage({ slug }: { slug: string }) {
   );
 }
 
+export function ProjectDetailPage({ slug }: { slug: string }) {
+  const project = pastProjects.find((item) => item.slug === slug);
 
+  if (!project) {
+    return (
+      <div className="site interior-site">
+        <PageHeader />
+        <main className="product-detail-not-found">
+          <div className="eyebrow"><span /> Project not found</div>
+          <h1>This project page is unavailable.</h1>
+          <a className="button dark-button" href="/services">Back to services <Arrow /></a>
+        </main>
+        <PageFooter />
+      </div>
+    );
+  }
+
+  const relatedProjects = pastProjects
+    .filter((item) => item.slug !== project.slug && item.category === project.category)
+    .slice(0, 3);
+  const moreProjects =
+    relatedProjects.length > 0
+      ? relatedProjects
+      : pastProjects.filter((item) => item.slug !== project.slug).slice(0, 3);
+
+  const whatsappText = `Hello Options Unlimited, I saw your "${project.name}" (${project.location}) project for ${project.service}. I would like to discuss a similar restoration or flooring service for my space.`;
+  const whatsappHref = `https://wa.me/919090488848?text=${encodeURIComponent(whatsappText)}`;
+
+  return (
+    <div className="site interior-site">
+      <PageHeader />
+      <main>
+        <section className="product-detail">
+          <div className="product-detail-breadcrumb">
+            <a href="/services">Services</a><span>/</span><span>Projects</span><span>/</span><b>{project.name}</b>
+          </div>
+          <div className="product-detail-grid">
+            <div className="product-detail-gallery">
+              <img src={project.image} alt={`${project.name} — ${project.service}`} />
+            </div>
+            <div className="product-detail-copy">
+              <div className="eyebrow"><span /> {project.location}</div>
+              <h1>{project.name}</h1>
+              <p className="product-detail-lead">{project.scope}</p>
+              <dl className="product-specs">
+                <div><dt>Service Performed</dt><dd>{project.service}</dd></div>
+                <div><dt>Location</dt><dd>{project.location}</dd></div>
+                <div><dt>Space Type</dt><dd>{project.spaceType}</dd></div>
+                <div><dt>System &amp; Method</dt><dd>{project.systemUsed}</dd></div>
+                <div><dt>Project Ref</dt><dd>OU-{project.id}</dd></div>
+              </dl>
+              <div className="product-detail-actions">
+                <a className="button dark-button" href={whatsappHref} target="_blank" rel="noreferrer">Book a similar service <Arrow /></a>
+                <a className="product-call-link" href="tel:+919810072116">Call +91 981 007 2116</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        {moreProjects.length > 0 && (
+          <section className="section product-related">
+            <div className="section-intro">
+              <div><div className="eyebrow"><span /> Completed work</div><h2>More <em>projects</em></h2></div>
+              <a className="text-link" href="/services">All services &amp; projects <Arrow size={16} /></a>
+            </div>
+            <div className="svc-carousel-track">
+              {moreProjects.map((item) => (
+                <a
+                  className="svc-project-card"
+                  href={`/projects/${item.slug}`}
+                  key={item.id}
+                  aria-label={`View ${item.name} project details`}
+                >
+                  <div className="svc-project-media">
+                    <img src={item.image} alt={`${item.name} — ${item.service}`} />
+                    <span className="svc-project-badge">{item.service}</span>
+                    <span className="svc-project-index">{item.id}</span>
+                  </div>
+                  <div className="svc-project-body">
+                    <div className="svc-project-location">
+                      <LocationPin />
+                      <span>{item.location}</span>
+                    </div>
+                    <h3>{item.name}</h3>
+                    <p>{item.scope}</p>
+                    <span className="svc-project-link">
+                      View project <Arrow size={15} />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+      <PageFooter />
+    </div>
+  );
+}
 
 function CollectionsContent() {
   return (

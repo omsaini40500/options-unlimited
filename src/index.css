@@ -3101,6 +3101,8 @@ h2 em {
   border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
+  text-decoration: none;
+  color: inherit;
   transition: border-color 0.28s ease, transform 0.28s ease;
 }
 .svc-project-card:hover {
@@ -3149,7 +3151,25 @@ h2 em {
   padding: 22px 24px 26px;
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: 8px;
+}
+.svc-project-link {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 10.5px "Manrope", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.22s ease, gap 0.22s ease;
+}
+.svc-project-card:hover .svc-project-link {
+  color: var(--bronze);
+  gap: 12px;
 }
 .svc-project-location {
   display: inline-flex;
