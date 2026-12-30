@@ -686,61 +686,6 @@ function ServicesContent() {
 
   return (
     <>
-      <section className="section inner-services">
-        <div className="section-intro">
-          <div>
-            <div className="eyebrow">
-              <span /> Here when you need us
-            </div>
-            <h2>
-              Expertise at <em>every step.</em>
-            </h2>
-          </div>
-          <p>
-            Good results begin with the right advice. From scratch removal and colour
-            restoration to exterior deck care, we help your surfaces look timeless.
-          </p>
-        </div>
-
-        <div className="svc-card-grid">
-          {services.map((svc) => (
-            <article className="svc-card" key={svc.number}>
-              <div className="svc-card-top">
-                <span className="svc-num">{svc.number}</span>
-                <span className="svc-method">{svc.method}</span>
-              </div>
-              <h3>{svc.title}</h3>
-              <p>{svc.text}</p>
-              <a className="svc-link" href="/contact-us" aria-label={`Ask us about ${svc.title}`}>
-                <span>Request service</span>
-                <Arrow size={16} />
-              </a>
-            </article>
-          ))}
-        </div>
-
-        <div className="svc-demo-banner">
-          <div className="svc-demo-copy">
-            <div className="eyebrow light">
-              <span /> Free on-site demo
-            </div>
-            <h3>Restore old wood flooring before you replace it.</h3>
-            <p>
-              Call our trained restoration specialists for a complimentary sample demo at
-              your home, office or hospitality property.
-            </p>
-          </div>
-          <div className="svc-demo-actions">
-            <a className="button light-button" href="tel:+919810072116">
-              +91 981 007 2116 <Arrow size={16} />
-            </a>
-            <a className="svc-demo-secondary" href="/contact-us">
-              Book a site visit
-            </a>
-          </div>
-        </div>
-      </section>
-
       <section className="section svc-carousel-section" aria-label="Completed Projects Carousel">
         <div className="svc-carousel-header">
           <div>
@@ -841,6 +786,61 @@ function ServicesContent() {
               aria-label={`Show ${project.name}`}
             />
           ))}
+        </div>
+      </section>
+
+      <section className="section inner-services">
+        <div className="section-intro">
+          <div>
+            <div className="eyebrow">
+              <span /> Here when you need us
+            </div>
+            <h2>
+              Expertise at <em>every step.</em>
+            </h2>
+          </div>
+          <p>
+            Good results begin with the right advice. From scratch removal and colour
+            restoration to exterior deck care, we help your surfaces look timeless.
+          </p>
+        </div>
+
+        <div className="svc-card-grid">
+          {services.map((svc) => (
+            <article className="svc-card" key={svc.number}>
+              <div className="svc-card-top">
+                <span className="svc-num">{svc.number}</span>
+                <span className="svc-method">{svc.method}</span>
+              </div>
+              <h3>{svc.title}</h3>
+              <p>{svc.text}</p>
+              <a className="svc-link" href="/contact-us" aria-label={`Ask us about ${svc.title}`}>
+                <span>Request service</span>
+                <Arrow size={16} />
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div className="svc-demo-banner">
+          <div className="svc-demo-copy">
+            <div className="eyebrow light">
+              <span /> Free on-site demo
+            </div>
+            <h3>Restore old wood flooring before you replace it.</h3>
+            <p>
+              Call our trained restoration specialists for a complimentary sample demo at
+              your home, office or hospitality property.
+            </p>
+          </div>
+          <div className="svc-demo-actions">
+            <a className="button light-button" href="tel:+919810072116">
+              +91 981 007 2116 <Arrow size={16} />
+            </a>
+            <a className="svc-demo-secondary" href="/contact-us">
+              Book a site visit
+            </a>
+          </div>
         </div>
       </section>
 
@@ -949,7 +949,6 @@ function ContactContent() {
           <a href="tel:+919090488848"><span>Call us</span>+91 909 048 8848</a>
           <a href="mailto:info@theoptionsunlimited.com"><span>Email us</span>info@theoptionsunlimited.com</a>
           <div><span>Visit the showroom</span>109, 1st Floor, Grand Mall,<br />Sector 28, DLF Phase 1,<br />Gurgaon, Haryana – 122002</div>
-          <div><span>Visit the studio</span>J 1092, Basement, Palam Vihar,<br />Gurgaon – 122017</div>
           <div><span>Opening hours</span>Monday – Saturday<br />10:30 AM – 6:30 PM</div>
         </div>
       </div>
