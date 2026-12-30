@@ -822,26 +822,6 @@ function ServicesContent() {
           ))}
         </div>
 
-        <div className="svc-demo-banner">
-          <div className="svc-demo-copy">
-            <div className="eyebrow light">
-              <span /> Free on-site demo
-            </div>
-            <h3>Restore old wood flooring before you replace it.</h3>
-            <p>
-              Call our trained restoration specialists for a complimentary sample demo at
-              your home, office or hospitality property.
-            </p>
-          </div>
-          <div className="svc-demo-actions">
-            <a className="button light-button" href="tel:+919810072116">
-              +91 981 007 2116 <Arrow size={16} />
-            </a>
-            <a className="svc-demo-secondary" href="/contact-us">
-              Book a site visit
-            </a>
-          </div>
-        </div>
       </section>
 
       <section className="section svc-process-section">
