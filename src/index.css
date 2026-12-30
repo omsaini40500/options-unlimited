@@ -2900,6 +2900,62 @@ h2 em {
   color: rgba(255, 255, 255, 0.76);
 }
 
+/* Subcategory Filter Pills & Collection Subcategories */
+.subcat-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -14px 0 32px;
+}
+.subcat-pill {
+  padding: 8px 14px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: 500 11px "Manrope", sans-serif;
+  letter-spacing: 0.06em;
+  transition: all 0.2s ease;
+}
+.subcat-pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.subcat-pill.active {
+  background: var(--bronze);
+  border-color: var(--bronze);
+  color: #ffffff;
+}
+.collection-subcats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 18px;
+}
+.collection-subcat-tag {
+  padding: 5px 10px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 500 10.5px "Manrope", sans-serif;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.collection-subcat-tag:hover {
+  border-color: var(--bronze);
+  background: #ffffff;
+}
+.collection-subcat-note {
+  padding: 5px 10px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font: 500 10.5px "Manrope", sans-serif;
+}
+.inner-collection h3 a {
+  text-decoration: none;
+  color: inherit;
+}
+
 /* Redesigned Services Page & Project Carousel */
 .svc-card-grid {
   display: grid;

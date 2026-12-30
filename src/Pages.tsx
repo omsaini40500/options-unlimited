@@ -325,22 +325,32 @@ function AboutContent() {
 
 function ProductsContent() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [activeSubcategory, setActiveSubcategory] = useState<string>("All");
   const categoryList = ["All", ...collections.map((c) => c.category)];
-  const filteredProducts =
-    activeCategory === "All"
-      ? products
-      : products.filter((item) => item.category === activeCategory);
+  const selectedCollection = collections.find((c) => c.category === activeCategory);
+  const availableSubcategories = selectedCollection?.subcategories ?? [];
+
+  const filteredProducts = products.filter((item) => {
+    if (activeCategory !== "All" && item.category !== activeCategory) return false;
+    if (activeSubcategory !== "All" && item.subcategory !== activeSubcategory) return false;
+    return true;
+  });
+
+  const handleCategoryChange = (cat: string) => {
+    setActiveCategory(cat);
+    setActiveSubcategory("All");
+  };
 
   return (
     <>
       <section className="section inner-products">
         <div className="section-intro">
           <div><div className="eyebrow"><span /> Complete catalogue</div><h2>All <em>products</em></h2></div>
-          <p>Browse the complete range of flooring, designer parquet, cladding and decking products available from Options Unlimited.</p>
+          <p>Browse our Engineered Floors, Laminate Floors, Hardwood Floors and Exterior collections.</p>
         </div>
         <div className="product-toolbar">
           <span>{filteredProducts.length} products</span>
-          <div className="product-filters" role="tablist" aria-label="Filter products by collection">
+          <div className="product-filters" role="tablist" aria-label="Filter products by category">
             {categoryList.map((cat) => (
               <button
                 key={cat}
@@ -348,31 +358,65 @@ function ProductsContent() {
                 role="tab"
                 aria-selected={activeCategory === cat}
                 className={activeCategory === cat ? "active" : undefined}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => handleCategoryChange(cat)}
               >
                 {cat}
               </button>
             ))}
           </div>
         </div>
-        <div className="inner-product-grid">
-          {filteredProducts.map((item) => (
-            <a className="inner-product" href={`/products/${item.slug}`} key={item.slug} aria-label={`View ${item.name}`}>
-              <div className="inner-product-image">
-                <img src={item.image} alt={item.name} />
-                <span>View product <Arrow size={16} /></span>
-              </div>
-              <div className="inner-product-meta">
-                <div className="eyebrow"><span /> {item.category}</div>
-                <h3>{item.name}</h3>
-                <div className="inner-product-bottom">
-                  <span>{item.specs[1]?.[1] ?? "Available on enquiry"}</span>
-                  <span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span>
+        {availableSubcategories.length > 1 && (
+          <div className="subcat-filter-row" role="tablist" aria-label="Filter products by subcategory">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSubcategory === "All"}
+              className={activeSubcategory === "All" ? "subcat-pill active" : "subcat-pill"}
+              onClick={() => setActiveSubcategory("All")}
+            >
+              All {activeCategory}
+            </button>
+            {availableSubcategories.map((sub) => (
+              <button
+                key={sub.slug}
+                type="button"
+                role="tab"
+                aria-selected={activeSubcategory === sub.name}
+                className={activeSubcategory === sub.name ? "subcat-pill active" : "subcat-pill"}
+                onClick={() => setActiveSubcategory(sub.name)}
+              >
+                {sub.label ?? sub.name}
+              </button>
+            ))}
+          </div>
+        )}
+        {filteredProducts.length > 0 ? (
+          <div className="inner-product-grid">
+            {filteredProducts.map((item) => (
+              <a className="inner-product" href={`/products/${item.slug}`} key={item.slug} aria-label={`View ${item.name}`}>
+                <div className="inner-product-image">
+                  <img src={item.image} alt={item.name} />
+                  <span>View product <Arrow size={16} /></span>
                 </div>
-              </div>
-            </a>
-          ))}
-        </div>
+                <div className="inner-product-meta">
+                  <div className="eyebrow"><span /> {item.subcategory}</div>
+                  <h3>{item.name}</h3>
+                  <div className="inner-product-bottom">
+                    <span>{item.specs[2]?.[1] ?? "Available on enquiry"}</span>
+                    <span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div className="product-empty">
+            <span>Collection update</span>
+            <h3>{selectedCollection?.name ?? activeCategory}</h3>
+            <p>{selectedCollection?.emptyMessage ?? "List will be provided soon."}</p>
+            <a className="button dark-button" href="/contact-us">Enquire for availability <Arrow /></a>
+          </div>
+        )}
       </section>
       <section className="inner-cta">
         <div className="eyebrow light"><span /> Need a little direction?</div>
@@ -1130,16 +1174,33 @@ function CollectionsContent() {
       </div>
       <div className="inner-collection-grid">
         {collections.map((item, index) => (
-          <a className="inner-collection" href={`/collections/${item.slug}`} key={item.slug} aria-label={`Explore ${item.name}`}>
-            <div className="inner-collection-image">
+          <div className="inner-collection" key={item.slug}>
+            <a className="inner-collection-image" href={`/collections/${item.slug}`} aria-label={`Explore ${item.name}`}>
               <img src={item.image} alt={`${item.name} collection`} />
               <span>0{index + 1} <Arrow size={16} /></span>
-            </div>
-            <div className="eyebrow"><span /> Collection</div>
-            <h3>{item.name}</h3>
+            </a>
+            <div className="eyebrow"><span /> Product category</div>
+            <h3><a href={`/collections/${item.slug}`}>{item.name}</a></h3>
             <p>{item.detail}</p>
-            <span className="text-link">Explore collection <Arrow size={16} /></span>
-          </a>
+            {item.subcategories.length > 0 ? (
+              <div className="collection-subcats">
+                {item.subcategories.map((sub) => (
+                  <a
+                    key={sub.slug}
+                    className="collection-subcat-tag"
+                    href={`/collections/${item.slug}?sub=${encodeURIComponent(sub.slug)}`}
+                  >
+                    {sub.label ?? sub.name}
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <div className="collection-subcats">
+                <span className="collection-subcat-note">List will be provided soon</span>
+              </div>
+            )}
+            <a className="text-link" href={`/collections/${item.slug}`}>Explore category <Arrow size={16} /></a>
+          </div>
         ))}
       </div>
       <a className="button dark-button collection-all-button" href="/products">View All Products <Arrow /></a>
@@ -1148,7 +1209,20 @@ function CollectionsContent() {
 }
 
 export function CollectionDetailPage({ slug }: { slug: string }) {
-  const collection = collections.find((item) => item.slug === slug);
+  const matchedCollection = collections.find((item) => item.slug === slug);
+  const parentFromSub = matchedCollection
+    ? undefined
+    : collections.find((c) => c.subcategories.some((s) => s.slug === slug));
+  const collection = matchedCollection ?? parentFromSub;
+
+  const initialSubFromQuery =
+    typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("sub") : null;
+  const initialSubSlug = initialSubFromQuery ?? (parentFromSub ? slug : null);
+  const initialSubName =
+    collection?.subcategories.find((s) => s.slug === initialSubSlug)?.name ?? "All";
+
+  const [activeSub, setActiveSub] = useState<string>(initialSubName);
+
   if (!collection) {
     return (
       <div className="site interior-site">
@@ -1163,7 +1237,12 @@ export function CollectionDetailPage({ slug }: { slug: string }) {
     );
   }
 
-  const collectionProducts = products.filter((item) => item.category === collection.category);
+  const categoryProducts = products.filter((item) => item.category === collection.category);
+  const collectionProducts =
+    activeSub === "All"
+      ? categoryProducts
+      : categoryProducts.filter((item) => item.subcategory === activeSub);
+
   return (
     <div className="site interior-site">
       <PageHeader />
@@ -1171,30 +1250,55 @@ export function CollectionDetailPage({ slug }: { slug: string }) {
         <section className="inner-hero" style={{ backgroundImage: `url("${collection.image}")` }}>
           <div className="inner-hero-shade" />
           <div className="inner-hero-copy">
-            <div className="eyebrow light"><span /> Collection</div>
+            <div className="eyebrow light"><span /> Product category</div>
             <h1>{collection.name}</h1>
             <p>{collection.detail}</p>
           </div>
         </section>
         <section className="section inner-products">
           <div className="section-intro">
-            <div><div className="eyebrow"><span /> In this collection</div><h2>{collection.name}</h2></div>
+            <div><div className="eyebrow"><span /> In this category</div><h2>{collection.name}</h2></div>
             <span>{collectionProducts.length} products</span>
           </div>
+          {collection.subcategories.length > 1 && (
+            <div className="subcat-filter-row" role="tablist" aria-label={`Filter ${collection.name} by subcategory`}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeSub === "All"}
+                className={activeSub === "All" ? "subcat-pill active" : "subcat-pill"}
+                onClick={() => setActiveSub("All")}
+              >
+                All ({categoryProducts.length})
+              </button>
+              {collection.subcategories.map((sub) => (
+                <button
+                  key={sub.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeSub === sub.name}
+                  className={activeSub === sub.name ? "subcat-pill active" : "subcat-pill"}
+                  onClick={() => setActiveSub(sub.name)}
+                >
+                  {sub.label ?? sub.name}
+                </button>
+              ))}
+            </div>
+          )}
           {collectionProducts.length > 0 ? (
             <div className="inner-product-grid">
               {collectionProducts.map((item) => (
                 <a className="inner-product" href={`/products/${item.slug}`} key={item.slug} aria-label={`View ${item.name}`}>
                   <div className="inner-product-image"><img src={item.image} alt={item.name} /><span>View product <Arrow size={16} /></span></div>
-                  <div className="inner-product-meta"><div className="eyebrow"><span /> {item.category}</div><h3>{item.name}</h3><div className="inner-product-bottom"><span>Available on enquiry</span><span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span></div></div>
+                  <div className="inner-product-meta"><div className="eyebrow"><span /> {item.subcategory}</div><h3>{item.name}</h3><div className="inner-product-bottom"><span>{item.specs[2]?.[1] ?? "Available on enquiry"}</span><span className="inner-product-arrow" aria-hidden="true"><Arrow size={16} /></span></div></div>
                 </a>
               ))}
             </div>
           ) : (
             <div className="product-empty">
               <span>Collection update</span>
-              <h3>No products are currently listed in this collection.</h3>
-              <p>View the complete catalogue or contact our team for current availability.</p>
+              <h3>{collection.name}</h3>
+              <p>{collection.emptyMessage ?? "No products are currently listed in this collection."}</p>
               <a className="button dark-button" href="/products">View All Products <Arrow /></a>
             </div>
           )}

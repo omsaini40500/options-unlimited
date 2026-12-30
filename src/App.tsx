@@ -123,10 +123,10 @@ const slides = [
 ];
 
 const categories = [
-  ["Engineered Floors", "wood-n-art-collection", "/assets/interior-light.jpg"],
-  ["Laminate Floors", "herringbone-collection", "/assets/product-1.jpg"],
-  ["Hardwood Flooring", "hardwood-flooring", "/assets/interior-dark.jpg"],
-  ["Exterior Decking", "exterior-decking", "/assets/exterior-deck.jpg"],
+  ["Engineered Floors", "engineered-floors", "/assets/interior-light.jpg"],
+  ["Laminate Floors", "laminate-floors", "/assets/product-1.jpg"],
+  ["Hardwood Floors", "hardwood-floors", "/assets/interior-dark.jpg"],
+  ["Exterior", "exterior", "/assets/exterior-deck.jpg"],
 ];
 
 const benefits = [
@@ -225,7 +225,8 @@ function HomePage() {
         .filter(
           (item) =>
             item.name.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
-            item.category.toLowerCase().includes(searchQuery.trim().toLowerCase()),
+            item.category.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+            item.subcategory.toLowerCase().includes(searchQuery.trim().toLowerCase()),
         )
         .slice(0, 12)
     : [];

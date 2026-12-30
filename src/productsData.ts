@@ -2,9 +2,16 @@ export type ProductItem = {
   slug: string;
   name: string;
   category: string;
+  subcategory: string;
   image: string;
   description: string;
   specs: [string, string][];
+};
+
+export type SubcategoryItem = {
+  slug: string;
+  name: string;
+  label?: string;
 };
 
 export type CollectionItem = {
@@ -13,6 +20,8 @@ export type CollectionItem = {
   detail: string;
   image: string;
   category: string;
+  subcategories: SubcategoryItem[];
+  emptyMessage?: string;
 };
 
 type RawRow = {
@@ -43,6 +52,7 @@ const interiorImages = [
 
 function buildCategoryProducts(
   category: string,
+  subcategory: string,
   prefix: string,
   rows: RawRow[],
   areaLabel: "Area Per Box (sq.ft.)" | "Area Per Plank (sq.ft.)",
@@ -51,7 +61,8 @@ function buildCategoryProducts(
 ): ProductItem[] {
   return rows.map((row, idx) => {
     const specs: [string, string][] = [
-      ["Collection", category],
+      ["Category", category],
+      ["Subcategory", subcategory],
       ["Size (L×B×TH)", row.size],
     ];
     if (row.area) {
@@ -64,6 +75,7 @@ function buildCategoryProducts(
       slug: slugify(`${prefix}-${row.name}`),
       name: row.name,
       category,
+      subcategory,
       image: row.image ?? defaultImages[idx % defaultImages.length],
       description: descriptionTemplate(row),
       specs,
@@ -202,15 +214,17 @@ const exteriorDeckingRows: RawRow[] = [
 
 export const products: ProductItem[] = [
   ...buildCategoryProducts(
-    "Wood N Art Collection",
+    "Engineered Floors",
+    "Straight Planks (Wood and Art Collection)",
     "wood-n-art",
     woodNArtRows,
     "Area Per Box (sq.ft.)",
     interiorImages,
-    (r) => `${r.name} from the Wood N Art Collection (${r.size}), crafted for refined residential and hospitality interiors.`,
+    (r) => `${r.name} from the Straight Planks (Wood and Art Collection) (${r.size}), crafted for refined residential and hospitality interiors.`,
   ),
   ...buildCategoryProducts(
-    "Herringbone Collection",
+    "Engineered Floors",
+    "Herringbone",
     "herringbone",
     herringboneRows,
     "Area Per Box (sq.ft.)",
@@ -218,7 +232,8 @@ export const products: ProductItem[] = [
     (r) => `${r.name} engineered herringbone planks (${r.size}) for classic geometric floor layouts.`,
   ),
   ...buildCategoryProducts(
-    "Chevron Collection",
+    "Engineered Floors",
+    "Chevron",
     "chevron",
     chevronRows,
     "Area Per Box (sq.ft.)",
@@ -226,22 +241,25 @@ export const products: ProductItem[] = [
     (r) => `${r.name} precision-cut chevron flooring (${r.size}) offering architectural symmetry and natural wood warmth.`,
   ),
   ...buildCategoryProducts(
-    "Barn Wood Collection",
+    "Engineered Floors",
+    "Barn Wood",
     "barn-wood",
     barnWoodRows,
     "Area Per Box (sq.ft.)",
     ["/assets/interior-dark.jpg", "/assets/product-4.jpg", "/assets/product-5.jpg"],
-    (r) => `${r.name} from the Barn Wood Collection (${r.size}), featuring rich rustic character and wide-plank presence.`,
+    (r) => `${r.name} from the Barn Wood range (${r.size}), featuring rich rustic character and wide-plank presence.`,
   ),
   ...buildCategoryProducts(
-    "Ashwood Collection",
+    "Engineered Floors",
+    "Ashwood",
     "ashwood",
     ashwoodRows,
     "Area Per Box (sq.ft.)",
     interiorImages,
-    (r) => `${r.name} from the Ashwood Collection (${r.size}), combining expressive ash grain with modern tones.`,
+    (r) => `${r.name} from the Ashwood range (${r.size}), combining expressive ash grain with modern tones.`,
   ),
   ...buildCategoryProducts(
+    "Hardwood Floors",
     "Hardwood Flooring",
     "hardwood",
     hardwoodRows,
@@ -250,15 +268,17 @@ export const products: ProductItem[] = [
     (r) => `${r.name} solid hardwood flooring (${r.size}) delivering timeless durability and natural timber depth.`,
   ),
   ...buildCategoryProducts(
-    "3 Strip Flooring",
+    "Engineered Floors",
+    "Three Strip",
     "3-strip",
     threeStripRows,
     "Area Per Box (sq.ft.)",
     ["/assets/product-2.jpg", "/assets/product-3.jpg", "/assets/interior-light.jpg"],
-    (r) => `${r.name} engineered 3-strip flooring (${r.size}) for vibrant, multi-stave interior surfaces.`,
+    (r) => `${r.name} engineered three-strip flooring (${r.size}) for vibrant, multi-stave interior surfaces.`,
   ),
   ...buildCategoryProducts(
-    "Designer Parquet Tile & Geometric Patterns",
+    "Engineered Floors",
+    "Designer Parquet Tiles and Geometric Patterns",
     "parquet",
     parquetRows,
     "Area Per Box (sq.ft.)",
@@ -266,7 +286,8 @@ export const products: ProductItem[] = [
     (r) => `${r.name} engineered wood designer parquet tile (${r.size}) with statement geometric detailing.`,
   ),
   ...buildCategoryProducts(
-    "Metal Cladding for Exterior & Interior",
+    "Exterior",
+    "Cladding",
     "cladding",
     metalCladdingRows,
     "Area Per Plank (sq.ft.)",
@@ -274,7 +295,8 @@ export const products: ProductItem[] = [
     (r) => `${r.name} (${r.size}) engineered for durable exterior facades and architectural interior feature walls.`,
   ),
   ...buildCategoryProducts(
-    "Exterior Decking",
+    "Exterior",
+    "Decking",
     "decking",
     exteriorDeckingRows,
     "Area Per Plank (sq.ft.)",
@@ -285,73 +307,52 @@ export const products: ProductItem[] = [
 
 export const collections: CollectionItem[] = [
   {
-    slug: "wood-n-art-collection",
-    name: "Wood N Art Collection",
-    detail: "Wide-plank engineered oak, walnut, merbau and Burma teak formats.",
+    slug: "engineered-floors",
+    name: "Engineered Floors",
+    detail:
+      "Straight Planks (Wood & Art), Herringbone, Chevron, Barn Wood, Ashwood, Three Strip, and Designer Parquet Tiles & Geometric Patterns.",
     image: "/assets/interior-light.jpg",
-    category: "Wood N Art Collection",
+    category: "Engineered Floors",
+    subcategories: [
+      { slug: "straight-planks", name: "Straight Planks (Wood and Art Collection)", label: "Straight Planks" },
+      { slug: "herringbone", name: "Herringbone" },
+      { slug: "chevron", name: "Chevron" },
+      { slug: "barn-wood", name: "Barn Wood" },
+      { slug: "ashwood", name: "Ashwood" },
+      { slug: "three-strip", name: "Three Strip" },
+      {
+        slug: "designer-parquet-tiles",
+        name: "Designer Parquet Tiles and Geometric Patterns",
+        label: "Designer Parquet & Geometric",
+      },
+    ],
   },
   {
-    slug: "herringbone-collection",
-    name: "Herringbone Collection",
-    detail: "Classic 600 × 90 mm engineered herringbone parquet planks.",
-    image: "/assets/product-1.jpg",
-    category: "Herringbone Collection",
+    slug: "laminate-floors",
+    name: "Laminate Floors",
+    detail: "Curated laminate flooring surfaces — product list will be provided soon.",
+    image: "/assets/products-grid.png",
+    category: "Laminate Floors",
+    subcategories: [],
+    emptyMessage: "The Laminate Floors product list will be provided soon. Contact our team for current stock and samples.",
   },
   {
-    slug: "chevron-collection",
-    name: "Chevron Collection",
-    detail: "Precision-angled 660 × 92 mm chevron wood flooring.",
-    image: "/assets/product-2.jpg",
-    category: "Chevron Collection",
-  },
-  {
-    slug: "barn-wood-collection",
-    name: "Barn Wood Collection",
-    detail: "Wide-format rustic oak surfaces with warm character.",
-    image: "/assets/interior-dark.jpg",
-    category: "Barn Wood Collection",
-  },
-  {
-    slug: "ashwood-collection",
-    name: "Ashwood Collection",
-    detail: "Contemporary 1910 × 192 mm ashwood planks in curated finishes.",
-    image: "/assets/product-3.jpg",
-    category: "Ashwood Collection",
-  },
-  {
-    slug: "hardwood-flooring",
-    name: "Hardwood Flooring",
+    slug: "hardwood-floors",
+    name: "Hardwood Floors",
     detail: "18 mm solid hardwood flooring in oak, walnut and teak species.",
-    image: "/assets/product-4.jpg",
-    category: "Hardwood Flooring",
+    image: "/assets/interior-dark.jpg",
+    category: "Hardwood Floors",
+    subcategories: [{ slug: "hardwood-flooring", name: "Hardwood Flooring" }],
   },
   {
-    slug: "3-strip-flooring",
-    name: "3 Strip Flooring",
-    detail: "Multi-stave 3-strip engineered flooring in walnut, oak and merbau.",
-    image: "/assets/product-5.jpg",
-    category: "3 Strip Flooring",
-  },
-  {
-    slug: "designer-parquet-patterns",
-    name: "Designer Parquet Tile & Geometric Patterns",
-    detail: "Bespoke geometric tiles with brass, stone and natural timber inlays.",
-    image: "/assets/architecture-grid.png",
-    category: "Designer Parquet Tile & Geometric Patterns",
-  },
-  {
-    slug: "metal-cladding",
-    name: "Metal Cladding for Exterior & Interior",
-    detail: "Fluted and plain metal cladding, WPC cladding and bamboo cladding.",
-    image: "/assets/exterior-cladding.jpg",
-    category: "Metal Cladding for Exterior & Interior",
-  },
-  {
-    slug: "exterior-decking",
-    name: "Exterior Decking",
-    detail: "Bamboo, IPE, WPC, thermo ash, thermo pine, yellow balau and itauba decking.",
+    slug: "exterior",
+    name: "Exterior",
+    detail: "Architectural exterior and interior cladding alongside natural and WPC decking systems.",
     image: "/assets/exterior-deck.jpg",
-    category: "Exterior Decking",
+    category: "Exterior",
+    subcategories: [
+      { slug: "cladding", name: "Cladding" },
+      { slug: "decking", name: "Decking" },
+    ],
   },
 ];
